@@ -24,13 +24,16 @@
       boda:        { nombre: "Boda",                  base: 14000, mult: 1.00, mesa: "imperial" },
       xv:          { nombre: "XV años",               base: 12000, mult: 0.95, mesa: "redonda", backdrop: 9500 },
       corporativo: { nombre: "Cena corporativa",      base: 16000, mult: 1.15, mesa: "imperial" },
-      intima:      { nombre: "Celebración íntima",    base: 8000,  mult: 0.80, mesa: "redonda" }
+      intima:      { nombre: "Celebración íntima",    base: 8000,  mult: 0.80, mesa: "redonda" },
+      restaurante: { nombre: "Restaurante",            base: 0, mult: 1, mesa: "bistro", recurrente: true, mensual: 19800 },
+      bar:         { nombre: "Bar o cafetería",        base: 0, mult: 1, mesa: "barra",  recurrente: true, mensual: 8500 }
     },
     arreglos: {
       bajo:     { nombre: "Centro bajo",            precio: 950,   porMesa: true },
       alto:     { nombre: "Alto con candelabro",    precio: 2400,  porMesa: true },
       camino:   { nombre: "Camino floral",          precio: 3600,  porMesa: true },
-      colgante: { nombre: "Instalación colgante",   precio: 26000, porMesa: false }
+      colgante: { nombre: "Instalación colgante",   precio: 26000, porMesa: false },
+      ninguno:  { nombre: "Sin arreglo floral",     precio: 0,     porMesa: true }
     },
     flores: {
       temporada:  { nombre: "Flor de temporada", mult: 0.70 },
@@ -144,8 +147,24 @@
     !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (puedeAnimar) document.documentElement.classList.add("js-revelar");
 
+  /* Bloques que entran con desenfoque, además de los marcados en el HTML.
+     Se salta el hero (se ve al cargar) y lo que ya esté dentro de otro bloque
+     revelado, para que nada se desenfoque dos veces. */
+  function marcarRevelados() {
+    var candidatos = ".dh-seccion .row, .dh-oscuro .dh-contenedor, .dh-destacado-foto, " +
+      ".dh-correo-hoja, .dh-tarjeta-paso2, .dh-footer .row";
+    $$(candidatos).forEach(function (el) {
+      if (el.closest(".dh-hero")) return;
+      if (el.classList.contains("dh-revelar")) return;
+      if (el.parentElement && el.parentElement.closest(".dh-revelar")) return;
+      if (el.querySelector(".dh-revelar")) return;
+      el.classList.add("dh-revelar");
+    });
+  }
+
   function activarRevelados() {
     if (!puedeAnimar) return;
+    marcarRevelados();
     var elementos = $$(".dh-revelar");
     if (!elementos.length) return;
 
@@ -269,6 +288,24 @@
       var salidaInvitados = $("#invitadosValor");
       var rangoInvitados = $("#invitados");
 
+      /* Si vienes de Servicios, el cotizador abre ya en ese servicio. */
+      var SERVICIOS = {
+        eventos:   { evento: "boda",        nota: "Vienes de «Diseño y montaje de mesas». Cambia el tipo de evento si es otra ocasión." },
+        comercial: { evento: "restaurante", nota: "Vienes de «Ambientación comercial»: la estimación es un plan mensual con cambio semanal." },
+        renta:     { evento: "boda", arreglo: "ninguno", nota: "Vienes de «Renta de vajilla y mobiliario»: la estimación cuenta solo las piezas, sin diseño floral." }
+      };
+      var deServicio = SERVICIOS[parametro("servicio")];
+      if (deServicio) {
+        var radioEvento = form.querySelector('input[name="evento"][value="' + deServicio.evento + '"]');
+        if (radioEvento) radioEvento.checked = true;
+        if (deServicio.arreglo) {
+          var radioArreglo = form.querySelector('input[name="arreglo"][value="' + deServicio.arreglo + '"]');
+          if (radioArreglo) radioArreglo.checked = true;
+        }
+        var nota = $("#notaServicio");
+        if (nota) { nota.textContent = deServicio.nota; nota.hidden = false; }
+      }
+
       function seleccion(nombre) {
         var marcado = form.querySelector('input[name="' + nombre + '"]:checked');
         return marcado ? marcado.value : null;
@@ -295,11 +332,21 @@
       function calcular(e) {
         var ev = cat.eventos[e.evento], ar = cat.arreglos[e.arreglo];
         var fl = cat.flores[e.flor], va = cat.vajillas[e.vajilla];
+        var follajes = (e.eucalipto ? 1 : 0) + (e.helecho ? 1 : 0) + (e.olivo ? 1 : 0);
+
+        /* Restaurante y bar se cotizan como plan recurrente: cuota mensual más
+           el arreglo por mesa. No llevan vajilla, porque el local pone la suya. */
+        if (ev.recurrente) {
+          var mensual = ev.mensual + ar.precio * fl.mult * e.mesas;
+          if (e.velas) mensual += cat.extras.velas * e.mesas;
+          mensual += cat.extras.follaje * follajes * e.mesas;
+          return mensual;
+        }
+
         var total = ev.base * ev.mult;
         total += ar.porMesa ? ar.precio * fl.mult * e.mesas : ar.precio * fl.mult;
         total += va.porCubierto * e.invitados;
         if (e.velas) total += cat.extras.velas * e.mesas;
-        var follajes = (e.eucalipto ? 1 : 0) + (e.helecho ? 1 : 0) + (e.olivo ? 1 : 0);
         total += cat.extras.follaje * follajes * e.mesas;
         if (ev.backdrop) total += ev.backdrop;
         if (e.temporadaAlta) total *= cat.extras.temporadaAlta;
@@ -313,18 +360,21 @@
         if (e.helecho) follajes.push("Helecho");
         if (e.olivo) follajes.push("Olivo");
 
-        var filas = [
-          ["Evento", ev.nombre],
-          ["Invitados", e.invitados + " · " + e.mesas + (e.mesas === 1 ? " mesa" : " mesas")],
-          ["Arreglo", ar.nombre],
-          ["Flor principal", cat.flores[e.flor].nombre],
-          ["Paleta", cat.paletas[e.paleta].nombre],
-          ["Vajilla y textiles", cat.vajillas[e.vajilla].nombre],
-          ["Follaje", follajes.length ? follajes.join(" · ") : "Sin follaje adicional"],
-          ["Velas altas", e.velas ? "Sí" : "No"]
-        ];
+        var filas = [[ev.recurrente ? "Espacio" : "Evento", ev.nombre]];
+        if (ev.recurrente) {
+          filas.push(["Plan", "Cambio semanal, mantenimiento incluido"]);
+          filas.push(["Mesas del local", e.mesas + (e.mesas === 1 ? " mesa" : " mesas")]);
+        } else {
+          filas.push(["Invitados", e.invitados + " · " + e.mesas + (e.mesas === 1 ? " mesa" : " mesas")]);
+        }
+        filas.push(["Arreglo", ar.nombre]);
+        if (e.arreglo !== "ninguno") filas.push(["Flor principal", cat.flores[e.flor].nombre]);
+        filas.push(["Paleta", cat.paletas[e.paleta].nombre]);
+        if (!ev.recurrente) filas.push(["Vajilla y textiles", cat.vajillas[e.vajilla].nombre]);
+        filas.push(["Follaje", follajes.length ? follajes.join(" · ") : "Sin follaje adicional"]);
+        filas.push(["Velas altas", e.velas ? "Sí" : "No"]);
         if (ev.backdrop) filas.push(["Backdrop floral", "Incluido"]);
-        if (e.temporadaAlta) filas.push(["Temporada alta", "Sí (+25%)"]);
+        if (e.temporadaAlta && !ev.recurrente) filas.push(["Temporada alta", "Sí (+25%)"]);
 
         $("#tablaResumen").innerHTML = filas.map(function (f) {
           return "<tr><th scope=\"row\">" + f[0] + "</th><td>" + f[1] + "</td></tr>";
@@ -332,90 +382,222 @@
 
         var bajo = Math.round(total * 0.88 / 100) * 100;
         var alto = Math.round(total * 1.12 / 100) * 100;
-        $("#rangoEstimado").textContent = pesos(bajo) + " – " + pesos(alto);
-        return { bajo: bajo, alto: alto };
+        var sufijo = ev.recurrente ? " al mes" : "";
+        $("#rangoEstimado").textContent = pesos(bajo) + " – " + pesos(alto) + sufijo;
+        $("#etiquetaEstimacion").textContent = ev.recurrente ? "Estimación mensual" : "Estimación";
+        return { bajo: bajo, alto: alto, texto: pesos(bajo) + " – " + pesos(alto) + sufijo };
       }
 
       function lectura(e) {
         var ev = cat.eventos[e.evento];
-        return [ev.nombre, e.invitados + " invitados", cat.arreglos[e.arreglo].nombre,
-                cat.flores[e.flor].nombre, "Paleta " + cat.paletas[e.paleta].nombre.toLowerCase()].join(" · ");
+        var partes = [ev.nombre];
+        partes.push(ev.recurrente ? e.mesas + " mesas · cambio semanal" : e.invitados + " invitados");
+        partes.push(cat.arreglos[e.arreglo].nombre);
+        if (e.arreglo !== "ninguno") partes.push(cat.flores[e.flor].nombre);
+        partes.push("Paleta " + cat.paletas[e.paleta].nombre.toLowerCase());
+        return partes.join(" · ");
       }
 
-      /* --- Escena provisional. La escena isométrica de anatomy la sustituye
-             en la siguiente fase; el contrato (este mismo estado) no cambia. --- */
-      function pintarEscena(e) {
-        var paleta = cat.paletas[e.paleta];
-        var redonda = cat.eventos[e.evento].mesa === "redonda";
-        var forma = $("#escenaMesaForma");
-        if (forma) {
-          forma.innerHTML = redonda
-            ? '<ellipse cx="260" cy="215" rx="120" ry="58" fill="#D9CDBC"/>' +
-              '<path d="M140 215 a120 58 0 0 0 240 0 l0 16 a120 58 0 0 1 -240 0 Z" fill="#C9BCA9"/>'
-            : '<path d="M110 215 L260 160 L410 215 L260 270 Z" fill="#D9CDBC"/>' +
-              '<path d="M110 215 L260 270 L260 286 L110 231 Z" fill="#C9BCA9"/>' +
-              '<path d="M410 215 L260 270 L260 286 L410 231 Z" fill="#BFB09B"/>';
-        }
+      /* --- Escena isométrica --------------------------------------------
+         Proyección isométrica de verdad: cada pieza se coloca en coordenadas
+         de la mesa (x a lo largo, y a lo ancho) y se proyecta a la pantalla.
+         Así los platos caen sobre el perímetro real y el camino floral sigue
+         el eje de la mesa. Se pinta de atrás hacia adelante. --------------- */
+      var ISO = { cx: 260, cy: 164, kx: 0.866, ky: 0.5 };
+      var ANGULO = 30;   // la dirección del eje largo en pantalla
 
-        var piezas = "", n = Math.min(e.invitados, 12);
-        for (var i = 0; i < n; i++) {
-          var t = (i / Math.max(1, n - 1)) - 0.5;
-          var x = redonda ? 260 + Math.cos(i / n * 6.283) * 92 : 260 + t * 230;
-          var y = redonda ? 215 + Math.sin(i / n * 6.283) * 44 : 215 + t * 52 * (i % 2 ? 1 : -1) * 0.6 + (i % 2 ? 16 : -16);
-          piezas += '<ellipse cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" rx="13" ry="7"/>';
-          if (e.velas && i % 3 === 0) {
-            piezas += '<rect x="' + (x - 1).toFixed(1) + '" y="' + (y - 34).toFixed(1) +
-                      '" width="2" height="26" fill="#EFE6D8" stroke="none"/>';
-          }
-        }
-        var gPiezas = $("#escenaPiezas");
-        if (gPiezas) gPiezas.innerHTML = piezas;
+      function iso(x, y) {
+        return [ISO.cx + (x - y) * ISO.kx, ISO.cy + (x + y) * ISO.ky];
+      }
+      function pol(lista) {
+        return lista.map(function (q) { return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" ");
+      }
 
-        var arreglo = "", c = paleta.flor, h = paleta.hoja;
-        if (e.arreglo === "camino") {
-          for (var j = 0; j < 7; j++) {
-            var cx = 260 + (j - 3) * 32, cy = 215 + (j - 3) * 11;
-            arreglo += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="17" ry="9" fill="' + h + '"/>' +
-                       '<circle cx="' + cx + '" cy="' + (cy - 5) + '" r="7" fill="' + c + '"/>';
-          }
-        } else if (e.arreglo === "alto") {
-          arreglo += '<rect x="258" y="150" width="4" height="60" fill="#C9BCA9"/>' +
-                     '<ellipse cx="260" cy="148" rx="34" ry="16" fill="' + h + '"/>' +
-                     '<circle cx="246" cy="142" r="11" fill="' + c + '"/><circle cx="268" cy="138" r="13" fill="' + c + '"/>' +
-                     '<circle cx="278" cy="150" r="9" fill="' + c + '"/>';
-        } else if (e.arreglo === "colgante") {
-          arreglo += '<path d="M150 40 L370 40" stroke="#C9BCA9" stroke-width="2"/>';
-          for (var k = 0; k < 5; k++) {
-            var hx = 170 + k * 45, hy = 60 + (k % 2 ? 26 : 10);
-            arreglo += '<line x1="' + hx + '" y1="40" x2="' + hx + '" y2="' + hy + '" stroke="' + h + '" stroke-width="2"/>' +
-                       '<circle cx="' + hx + '" cy="' + (hy + 10) + '" r="12" fill="' + c + '"/>';
+      var MESAS = {
+        imperial: { forma: "rect", largo: 215, ancho: 88, alto: 15 },
+        redonda:  { forma: "circ", radio: 95, alto: 15 },
+        bistro:   { forma: "circ", radio: 58, alto: 14 },
+        barra:    { forma: "rect", largo: 245, ancho: 46, alto: 30 }
+      };
+
+      /** Posiciones de los comensales sobre el perímetro de la mesa. */
+      function lugares(mesa, cuantos) {
+        var lista = [], i;
+        if (mesa.forma === "circ") {
+          for (i = 0; i < cuantos; i++) {
+            var a = (i / cuantos) * Math.PI * 2;
+            lista.push({ x: Math.cos(a), y: Math.sin(a), r: mesa.radio });
           }
         } else {
-          arreglo += '<ellipse cx="260" cy="206" rx="46" ry="20" fill="' + h + '"/>' +
-                     '<circle cx="240" cy="200" r="13" fill="' + c + '"/>' +
-                     '<circle cx="262" cy="195" r="15" fill="' + c + '"/>' +
-                     '<circle cx="282" cy="203" r="12" fill="' + c + '"/>';
+          var porLado = Math.ceil(cuantos / 2), n = 0;
+          for (var lado = -1; lado <= 1; lado += 2) {
+            for (i = 0; i < porLado && n < cuantos; i++, n++) {
+              var t = (i + 0.5) / porLado;                       // 0..1 a lo largo
+              var x = (-mesa.largo / 2 + 14) + t * (mesa.largo - 28);
+              lista.push({ x: x, y: lado, recto: true, ancho: mesa.ancho });
+            }
+          }
         }
-        var gArreglo = $("#escenaArreglo");
-        if (gArreglo) gArreglo.innerHTML = arreglo;
+        return lista;
+      }
+
+      function pintarEscena(e) {
+        var paleta = cat.paletas[e.paleta];
+        var mesa = MESAS[cat.eventos[e.evento].mesa] || MESAS.imperial;
+        var flor = paleta.flor, hoja = paleta.hoja;
+        var MADERA = "#D9CDBC", CANTO = "#BFB09B", SILLA = "#C4B6A2";
+
+        /* ---------- tablero ---------- */
+        var tablero = "", sombra = "";
+        if (mesa.forma === "rect") {
+          var A = iso(-mesa.largo / 2, -mesa.ancho / 2), B = iso(mesa.largo / 2, -mesa.ancho / 2);
+          var C = iso(mesa.largo / 2, mesa.ancho / 2), D = iso(-mesa.largo / 2, mesa.ancho / 2);
+          var h = mesa.alto;
+          tablero =
+            '<polygon points="' + pol([D, C, [C[0], C[1] + h], [D[0], D[1] + h]]) + '" fill="' + CANTO + '"/>' +
+            '<polygon points="' + pol([C, B, [B[0], B[1] + h], [C[0], C[1] + h]]) + '" fill="#B3A28C"/>' +
+            '<polygon points="' + pol([A, B, C, D]) + '" fill="' + MADERA + '"/>';
+          sombra = '<ellipse cx="' + ((A[0] + C[0]) / 2).toFixed(1) + '" cy="' + (C[1] + h + 6).toFixed(1) +
+                   '" rx="' + ((B[0] - D[0]) / 2 - 6).toFixed(1) + '" ry="16" fill="#E0D4C4" opacity=".55"/>';
+        } else {
+          var borde = [], bajo = [], k;
+          for (k = 0; k <= 48; k++) {
+            var ang = (k / 48) * Math.PI * 2;
+            var q = iso(Math.cos(ang) * mesa.radio, Math.sin(ang) * mesa.radio);
+            borde.push(q);
+            bajo.push([q[0], q[1] + mesa.alto]);
+          }
+          tablero =
+            '<polygon points="' + pol(borde.concat(bajo.slice().reverse())) + '" fill="' + CANTO + '"/>' +
+            '<polygon points="' + pol(borde) + '" fill="' + MADERA + '"/>';
+          sombra = '<ellipse cx="' + ISO.cx + '" cy="' + (ISO.cy + mesa.radio * 0.707 + mesa.alto + 6).toFixed(1) +
+                   '" rx="' + (mesa.radio * 1.3).toFixed(1) + '" ry="16" fill="#E0D4C4" opacity=".55"/>';
+        }
+
+        /* ---------- comensales: silla, plato, copa ---------- */
+        var cuantos = Math.max(2, Math.min(e.invitados, mesa.forma === "circ" ? 12 : 16));
+        var piezas = [];
+        lugares(mesa, cuantos).forEach(function (lugar) {
+          var px, py, sx, sy;
+          if (lugar.recto) {
+            var dentro = lugar.y * (lugar.ancho / 2 - 13);
+            var fuera = lugar.y * (lugar.ancho / 2 + 13);
+            px = iso(lugar.x, dentro); sx = iso(lugar.x, fuera);
+          } else {
+            px = iso(lugar.x * (lugar.r - 17), lugar.y * (lugar.r - 17));
+            sx = iso(lugar.x * (lugar.r + 14), lugar.y * (lugar.r + 14));
+          }
+          py = px[1]; sy = sx[1];
+          /* respaldo detrás y asiento al frente: la silla se apoya en la mesa */
+          piezas.push({ y: sy - 2, svg:
+            '<rect x="' + (sx[0] - 7).toFixed(1) + '" y="' + (sy - 19).toFixed(1) +
+            '" width="14" height="17" rx="1.5" fill="' + SILLA + '"/>' +
+            '<ellipse cx="' + sx[0].toFixed(1) + '" cy="' + (sy - 1).toFixed(1) + '" rx="9" ry="4.5" fill="#CFC2AE"/>' });
+          piezas.push({ y: py, svg:
+            '<ellipse cx="' + px[0].toFixed(1) + '" cy="' + py.toFixed(1) + '" rx="12" ry="6.5" fill="#FAF7F2" stroke="#D5C9B6"/>' +
+            '<ellipse cx="' + px[0].toFixed(1) + '" cy="' + py.toFixed(1) + '" rx="6" ry="3.2" fill="#F2EADF"/>' +
+            '<ellipse cx="' + (px[0] + 15).toFixed(1) + '" cy="' + (py - 4).toFixed(1) + '" rx="3.4" ry="4.6" fill="#EDE6DA" opacity=".95"/>' });
+        });
+
+        /* ---------- arreglo floral ---------- */
+        function ramo(cx, cy, escala, conHoja) {
+          var g = "";
+          if (conHoja !== false) {
+            g += '<ellipse cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" rx="' + (26 * escala).toFixed(1) +
+                 '" ry="' + (11 * escala).toFixed(1) + '" fill="' + hoja + '" transform="rotate(' + ANGULO + ' ' +
+                 cx.toFixed(1) + ' ' + cy.toFixed(1) + ')"/>';
+          }
+          var puntos = [[-11, -3, 7], [0, -7, 8.5], [11, -2, 6.5], [-4, 2, 5.5], [6, 3, 5]];
+          puntos.forEach(function (d) {
+            g += '<circle cx="' + (cx + d[0] * escala).toFixed(1) + '" cy="' + (cy + d[1] * escala).toFixed(1) +
+                 '" r="' + (d[2] * escala).toFixed(1) + '" fill="' + flor + '"/>';
+          });
+          return g;
+        }
+
+        if (e.arreglo === "camino") {
+          /* camino continuo siguiendo el eje largo de la mesa */
+          var largo = mesa.forma === "rect" ? mesa.largo - 50 : mesa.radio * 1.2;
+          var pasos = Math.max(6, Math.round(largo / 18));
+          for (var i = 0; i <= pasos; i++) {
+            var tx = -largo / 2 + (largo * i) / pasos;
+            var q = iso(tx, (i % 2 ? 4 : -4));
+            piezas.push({ y: q[1], svg:
+              '<ellipse cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" rx="17" ry="8" fill="' + hoja +
+              '" transform="rotate(' + ANGULO + ' ' + q[0].toFixed(1) + ' ' + q[1].toFixed(1) + ')"/>' +
+              '<circle cx="' + (q[0] + (i % 3 - 1) * 5).toFixed(1) + '" cy="' + (q[1] - 5).toFixed(1) +
+              '" r="' + (i % 2 ? 6.5 : 5).toFixed(1) + '" fill="' + flor + '"/>' });
+          }
+        } else if (e.arreglo === "alto") {
+          var base = iso(0, 0);
+          piezas.push({ y: base[1] + 1, svg:
+            '<ellipse cx="' + base[0].toFixed(1) + '" cy="' + base[1].toFixed(1) + '" rx="20" ry="9" fill="#CFC2AE"/>' +
+            '<rect x="' + (base[0] - 3).toFixed(1) + '" y="' + (base[1] - 62).toFixed(1) + '" width="6" height="62" fill="#C6B6A0"/>' +
+            '<ellipse cx="' + base[0].toFixed(1) + '" cy="' + (base[1] - 62).toFixed(1) + '" rx="16" ry="7" fill="#C6B6A0"/>' +
+            ramo(base[0], base[1] - 72, 1.25) });
+        } else if (e.arreglo === "colgante") {
+          var techo = ISO.cy - 118;
+          var col = '<path d="M' + (ISO.cx - 120) + ' ' + techo + ' L' + (ISO.cx + 120) + ' ' + techo +
+                    '" stroke="#C6B6A0" stroke-width="3"/>';
+          for (var j = 0; j < 6; j++) {
+            var hx = ISO.cx - 100 + j * 40, hy = techo + 16 + (j % 2 ? 30 : 12);
+            col += '<line x1="' + hx + '" y1="' + techo + '" x2="' + hx + '" y2="' + hy + '" stroke="' + hoja + '" stroke-width="2.5"/>' +
+                   '<circle cx="' + hx + '" cy="' + (hy + 9) + '" r="9" fill="' + flor + '"/>' +
+                   '<ellipse cx="' + hx + '" cy="' + (hy + 2) + '" rx="12" ry="5" fill="' + hoja + '"/>';
+          }
+          piezas.push({ y: techo, svg: col });
+        } else if (e.arreglo !== "ninguno") {
+          var c0 = iso(0, 0);
+          piezas.push({ y: c0[1], svg: ramo(c0[0], c0[1] - 6, 1) });
+        }
+
+        /* ---------- velas ---------- */
+        if (e.velas) {
+          var cuantas = mesa.forma === "rect" ? 4 : 3;
+          for (var v = 0; v < cuantas; v++) {
+            var vt = mesa.forma === "rect"
+              ? iso(-mesa.largo / 2 + 36 + v * ((mesa.largo - 72) / Math.max(1, cuantas - 1)), v % 2 ? 16 : -16)
+              : iso(Math.cos(v / cuantas * 6.28) * mesa.radio * 0.45, Math.sin(v / cuantas * 6.28) * mesa.radio * 0.45);
+            piezas.push({ y: vt[1], svg:
+              '<rect x="' + (vt[0] - 1.6).toFixed(1) + '" y="' + (vt[1] - 44).toFixed(1) + '" width="3.2" height="44" fill="#F3EADC"/>' +
+              '<ellipse cx="' + vt[0].toFixed(1) + '" cy="' + (vt[1] - 47).toFixed(1) + '" rx="2" ry="3.4" fill="#E8C98B"/>' });
+          }
+        }
+
+        /* ---------- pintado de atrás hacia adelante ---------- */
+        piezas.sort(function (a, b) { return a.y - b.y; });
+        var svg = $("#escenaMesa").querySelector("svg");
+        svg.innerHTML =
+          '<g>' + sombra + '</g>' +
+          '<g id="escenaMesaForma">' + tablero + '</g>' +
+          '<g id="escenaPiezas">' + piezas.map(function (q) { return q.svg; }).join("") + '</g>' +
+          '<g id="escenaArreglo"></g>';
       }
 
       function actualizar() {
         var e = estado();
+        var ev = cat.eventos[e.evento];
         salidaInvitados.textContent = e.invitados;
-        $("#conteoMesas").textContent = e.mesas + (e.mesas === 1 ? " mesa" : " mesas") +
-          " de " + cat.invitadosPorMesa + " invitados";
+        $("#conteoMesas").textContent = ev.recurrente
+          ? e.mesas + (e.mesas === 1 ? " mesa" : " mesas") + " en el local"
+          : e.mesas + (e.mesas === 1 ? " mesa" : " mesas") + " de " + cat.invitadosPorMesa + " invitados";
         var total = calcular(e);
         var rango = pintarTabla(e, total);
         $("#lecturaEnVivo").textContent = lectura(e);
         pintarEscena(e);
 
+        /* El detalle completo viaja al formulario y al mensaje de WhatsApp. */
+        var detalle = $$("#tablaResumen tr").map(function (fila) {
+          return "• " + fila.cells[0].textContent + ": " + fila.cells[1].textContent;
+        }).join("\n");
+
         DH.propuesta = {
           resumen: lectura(e),
-          rango: pesos(rango.bajo) + " – " + pesos(rango.alto),
-          evento: cat.eventos[e.evento].nombre,
+          rango: rango.texto,
+          detalle: detalle,
+          evento: ev.nombre,
           invitados: e.invitados,
-          servicio: "eventos"
+          servicio: ev.recurrente ? "comercial" : (e.arreglo === "ninguno" ? "renta" : "eventos")
         };
       }
 
@@ -428,8 +610,14 @@
       });
 
       $("#btnWhatsapp").addEventListener("click", function () {
-        copiarTexto("Hola Demin House, diseñé esta mesa en su cotizador:\n" +
-          DH.propuesta.resumen + "\nEstimación de ejemplo: " + DH.propuesta.rango);
+        var texto = "Hola Demin House, diseñé esta mesa en su cotizador y quiero una propuesta.\n\n" +
+          DH.propuesta.detalle + "\n\n" +
+          "Estimación de ejemplo del sitio: " + DH.propuesta.rango + "\n" +
+          "(Entiendo que la propuesta final la prepara su equipo.)";
+        if (copiarTexto(texto)) {
+          var aviso = $("#avisoCopiadoCotizador");
+          if (aviso) aviso.hidden = false;
+        }
       });
     });
   }
@@ -507,7 +695,9 @@
         presupuesto: $("#presupuesto").value,
         referencia: "DH—" + new Date().getFullYear() + "—" +
           String(Math.floor(Math.random() * 900) + 100),
-        propuesta: propuesta ? propuesta.resumen : null
+        propuesta: propuesta ? propuesta.resumen : null,
+        detalle: propuesta ? propuesta.detalle : null,
+        rango: propuesta ? propuesta.rango : null
       };
       guardar("dh-solicitud", solicitud);
       DH.enviarSolicitud(solicitud, function () {
@@ -560,12 +750,23 @@
     });
 
     $("#btnWhatsappConfirmacion").addEventListener("click", function () {
-      var texto = "Hola Demin House, acabo de enviar una solicitud.\n" +
-        "Referencia: " + s.referencia + "\nNombre: " + s.nombre + "\nServicio: " + s.servicio +
-        (s.fecha ? "\nFecha: " + s.fecha : "") +
-        (s.invitados ? "\nInvitados: " + s.invitados : "") +
-        (s.propuesta ? "\nMesa diseñada: " + s.propuesta : "");
-      if (copiarTexto(texto)) $("#avisoCopiado").hidden = false;
+      var lineas = [
+        "Hola Demin House, acabo de enviar una solicitud desde el sitio.",
+        "",
+        "Referencia: " + s.referencia,
+        "Nombre: " + s.nombre,
+        "Teléfono: " + s.telefono,
+        "Correo: " + s.correo,
+        "Servicio: " + s.servicio
+      ];
+      if (s.fecha) lineas.push("Fecha del evento: " + s.fecha);
+      if (s.invitados) lineas.push("Invitados: " + s.invitados);
+      if (s.ubicacion) lineas.push("Ubicación: " + s.ubicacion);
+      if (s.concepto) lineas.push("Concepto: " + s.concepto);
+      if (s.presupuesto) lineas.push("Presupuesto estimado: " + s.presupuesto);
+      if (s.detalle) lineas.push("", "Mesa que diseñé en el cotizador:", s.detalle);
+      if (s.rango) lineas.push("Estimación de ejemplo del sitio: " + s.rango);
+      if (copiarTexto(lineas.join("\n"))) $("#avisoCopiado").hidden = false;
     });
   }
 

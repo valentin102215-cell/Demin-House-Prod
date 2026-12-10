@@ -145,8 +145,11 @@ Especificados como pide `design-system`: estado por estado. Todos heredan `--rad
 ## 4. Movimiento
 
 Criterio de las skills de Emil: el movimiento explica, no decora.
-- Entradas al hacer scroll: opacidad + 12px de desplazamiento, `--dur-lenta` con `--ease`, **una sola
-  vez**. Nada rebota, nada escala desde cero.
+- **Entrada con desenfoque** (referencia medida en galahr.com, el ejemplo que pidió Sergio):
+  cada bloque entra desde `opacity: 0`, `translateY(36px)`, `scale(.985)` y `blur(7px)` hasta su
+  estado normal, en **900 ms** (`--dur-entrada`) con `--ease`. Sucede **una sola vez** por bloque.
+  Nada rebota, nada escala desde cero, el hero nunca se desenfoca (se ve al cargar).
+  Sin librerías: `IntersectionObserver` marca `.visible` y el CSS hace el resto.
 - Cambios de estado: `--dur-rapida`. Transiciones entre pasos del formulario: `--dur-media`.
 - **Todo interrumpible**: si el usuario cambia de opción a media animación, la nueva toma el control
   desde donde está, no reinicia.

@@ -80,6 +80,7 @@
   --dur-rapida: 180ms;
   --dur-media: 320ms;
   --dur-lenta: 560ms;
+  --dur-entrada: 900ms;
   --ease: cubic-bezier(.22, 1, .36, 1);
 }
 
@@ -417,14 +418,8 @@ a { color: inherit; text-decoration: none; }
 .dh-footer .dh-eyebrow { color: rgba(250, 247, 242, .55); margin-bottom: var(--e-2xs); }
 
 /* 13. ENTRADAS AL SCROLL -------------------------------------------------- */
-/* Mejora progresiva: sin JS (o si algo falla) el contenido se ve igual.
-   El JS marca <html class="js-revelar"> y solo entonces se oculta para animar. */
-.js-revelar .dh-revelar {
-  opacity: 0;
-  transform: translateY(12px);
-  transition: opacity var(--dur-lenta) var(--ease), transform var(--dur-lenta) var(--ease);
-}
-.js-revelar .dh-revelar.visible { opacity: 1; transform: none; }
+/* La entrada con desenfoque está en la sección 23. Sin JS, todo se ve igual:
+   el JS marca <html class="js-revelar"> y solo entonces se oculta para animar. */
 
 /* 14. MOVIMIENTO REDUCIDO ------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
@@ -617,3 +612,43 @@ a { color: inherit; text-decoration: none; }
 .form-range::-webkit-slider-thumb:active { background-color: var(--acento); }
 .form-range::-moz-range-thumb:active { background-color: var(--acento); }
 .form-range:focus::-webkit-slider-thumb { box-shadow: 0 0 0 3px rgba(139, 117, 97, .35); }
+
+/* 22. PROYECTO DESTACADO — la foto entera, sin recortar -------------------- */
+.dh-destacado { padding-block: var(--e-2xl); }
+.dh-destacado-foto {
+  display: grid;
+  place-items: center end;   /* pegada al texto, sin hueco muerto en medio */
+  padding-inline: var(--gutter) var(--e-xl);
+}
+.dh-destacado-foto img {
+  width: auto;
+  max-width: 100%;
+  max-height: 86vh;          /* grande, pero completa: no se recorta nada */
+  object-fit: contain;
+  display: block;
+}
+@media (max-width: 991.98px) {
+  .dh-destacado-foto { place-items: center; padding-inline: var(--gutter); }
+  .dh-destacado-foto img { max-height: 62vh; }
+}
+
+/* 23. ENTRADA CON DESENFOQUE (como galahr.com) ---------------------------- */
+/* Recorrido medido del sitio de referencia: opacidad 0 → 1, desplazamiento de
+   36px, escala .985 → 1 y desenfoque de 7px → 0, todo en 900 ms con el mismo
+   easing de la marca. Sin librerías: IntersectionObserver y CSS. */
+.js-revelar .dh-revelar {
+  opacity: 0;
+  transform: translateY(36px) scale(.985);
+  filter: blur(7px);
+  transition:
+    opacity var(--dur-entrada) var(--ease),
+    transform var(--dur-entrada) var(--ease),
+    filter var(--dur-entrada) var(--ease);
+  will-change: opacity, transform, filter;
+}
+.js-revelar .dh-revelar.visible {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  will-change: auto;
+}
