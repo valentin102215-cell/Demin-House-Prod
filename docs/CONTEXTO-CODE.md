@@ -40,10 +40,17 @@ El entorno por defecto tiene acceso **limitado** a internet: npm y GitHub funcio
 
 ---
 
-## 1. Qué falta de Sergio (preguntar solo si sigue pendiente)
+## 1. Decisiones de Sergio (10 dic 2026)
 
-| Pendiente | Por defecto si no responde |
+| Tema | Decisión |
 |---|---|
+| Fotos | **Sergio las pasa directamente en la sesión de Code.** Guardarlas en `img/` con la convención de la sección 7. Mientras llegan, dejar los `<img>` con su ruta final y un placeholder neutro (bloque arena con proporción correcta), nunca imágenes rotas |
+| Precios del cotizador | **Ficticios por ahora.** Usar valores de ejemplo en `DH.catalogo` (`js/app.js`), siempre etiquetados "Estimación de ejemplo" |
+| GitHub Pages | Sergio lo activa cuando se le avise al terminar la Fase A (Settings → Pages → Deploy from branch → `main` / root) |
+| Concepto de escenas (sección 5) | Aprobado como plan; el Cotizador es la prioridad |
+| Fecha límite | No definida: avanzar por fases y reportar al cierre de cada una |
+
+---|---|
 | Fotos propias del cliente | Fotos libres estilo Unsplash, mismas escenas que el prototipo |
 | Fecha límite del entregable | Avanzar por fases y reportar |
 | Aprobar el concepto de escenas anatomy (sección 5) | Construir primero el Cotizador (es el que pidió) |
@@ -302,4 +309,5 @@ La liga de GitHub Pages y el ZIP (`dist/`). El documento de evidencia no es nues
 
 ## 12. Bitácora (actualizar al final de cada sesión)
 - 2026-12-10 · Sesión de chat: se revisó el prototipo, se instalaron y probaron las skills, se creó el
-  repo de contexto (CLAUDE.md, este documento, docs, scripts). Siguiente: **Fase A**.
+  repo de contexto (CLAUDE.md, este documento, docs, scripts). Decisiones en la sección 1 (fotos las pasa
+  Sergio en Code, precios ficticios, Pages al terminar la Fase A). Siguiente: **Fase A**.
