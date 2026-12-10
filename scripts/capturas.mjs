@@ -7,7 +7,7 @@ import path from "node:path";
 
 const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const RAIZ = process.cwd();
-const PAGINAS = ["index", "portafolio", "proyecto", "servicios", "vajilla", "cotizador", "solicitud", "confirmacion"];
+const PAGINAS = ["index", "portafolio", "proyecto", "servicios", "vajilla", "cotizador", "contacto", "solicitud", "confirmacion"];
 const MEDIDAS = [
   { nombre: "1440", width: 1440, height: 900 },
   { nombre: "768", width: 768, height: 1024 },
@@ -28,7 +28,17 @@ for (const nombre of PAGINAS) {
 
     await pagina.setViewport({ width: m.width, height: m.height, deviceScaleFactor: 1 });
     await pagina.goto("file://" + path.join(RAIZ, nombre + ".html"), { waitUntil: "networkidle0", timeout: 20000 });
-    await new Promise((r) => setTimeout(r, 700));
+
+    /* La página entra con desenfoque al hacer scroll y las fotos son lazy:
+       hay que recorrerla para que la captura muestre lo que ve una persona. */
+    await pagina.evaluate(async () => {
+      for (let y = 0; y < document.body.scrollHeight; y += window.innerHeight * 0.8) {
+        window.scrollTo(0, y);
+        await new Promise((r) => setTimeout(r, 120));
+      }
+      window.scrollTo(0, 0);
+    });
+    await new Promise((r) => setTimeout(r, 900));
 
     // ¿algo se sale de la pantalla a lo ancho?
     const desborde = await pagina.evaluate((ancho) =>

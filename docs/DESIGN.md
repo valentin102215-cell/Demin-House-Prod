@@ -149,7 +149,12 @@ Criterio de las skills de Emil: el movimiento explica, no decora.
   cada bloque entra desde `opacity: 0`, `translateY(36px)`, `scale(.985)` y `blur(7px)` hasta su
   estado normal, en **900 ms** (`--dur-entrada`) con `--ease`. Sucede **una sola vez** por bloque.
   Nada rebota, nada escala desde cero, el hero nunca se desenfoca (se ve al cargar).
-  Sin librerías: `IntersectionObserver` marca `.visible` y el CSS hace el resto.
+  Sin librerías: el JS revisa en cada scroll qué bloques entraron y les pone `.visible`.
+  **Dos reglas que no se tocan**, aprendidas a golpes: (1) los bloques se marcan en el HTML, nunca
+  por JS después de pintar, porque entonces el navegador los ve pasar de visibles a ocultos y los
+  *desvanece* delante del usuario; (2) hay una red de seguridad que a los 3 segundos revela todo lo
+  que quede, mire donde mire. Vale mil veces más ver el contenido sin animación que arriesgarse a
+  que un bloque se quede invisible.
 - Cambios de estado: `--dur-rapida`. Transiciones entre pasos del formulario: `--dur-media`.
 - **Todo interrumpible**: si el usuario cambia de opción a media animación, la nueva toma el control
   desde donde está, no reinicia.

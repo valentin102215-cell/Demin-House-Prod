@@ -652,3 +652,14 @@ a { color: inherit; text-decoration: none; }
   filter: none;
   will-change: auto;
 }
+
+/* 24. PÁGINA DE CONTACTO -------------------------------------------------- */
+.dh-contacto-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--e-xs);
+  padding: var(--e-lg) 0 0;
+  border-top: 2px solid var(--texto);
+}
+.dh-contacto-card p { margin-bottom: auto; padding-bottom: var(--e-md); }

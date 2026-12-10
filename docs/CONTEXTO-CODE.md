@@ -254,6 +254,7 @@ proyecto.html         Detalle de proyecto (destino de "VER EL PROYECTO")
 servicios.html        Servicios
 vajilla.html          Vajilla y mobiliario (catálogo)
 cotizador.html        ⭐ Diseña tu mesa (cotizador dinámico)
+contacto.html         Contacto: WhatsApp, correo e Instagram
 solicitud.html        Solicitar una propuesta: paso 1 (datos) y paso 2 (detalles)
 confirmacion.html     Vista del correo de confirmación + "Solicitud enviada"
 css/styles.css        estilos propios (nombre obligatorio)
@@ -343,4 +344,10 @@ La liga de GitHub Pages y el ZIP (`dist/`). El documento de evidencia no es nues
   - **WhatsApp**: el mensaje ya se copia con la cotización completa (todas las filas del resumen,
     la estimación y, desde la confirmación, también los datos del formulario y la referencia).
   - Rúbrica repasada contra el PDF original, página por página: cumple los 10 pasos.
+  - Segunda tanda de ajustes: **`contacto.html`** nueva (WhatsApp, correo, Instagram, dónde estamos,
+    horario y anticipación), enlazada desde el menú de todas las páginas en lugar del ancla.
+  - Escena: **flores dibujadas por especie** (pétalos en capas para rosa y peonía, pétalos
+    puntiagudos para lisianthus, racimo para gypsophila, espiga para la seca), la mesa gana ancho
+    cuando lleva arreglo para que no aplaste los platos, el camino mezcla **tres especies** y la
+    cámara se aleja según el arreglo (el camino se aprecia de lejos).
   - Siguiente: nada pendiente del lado técnico.

@@ -11,7 +11,7 @@ Entregable 3 del proyecto escolar; la maqueta y lo técnico los hace Bit3io.
 
 ```
 index.html · portafolio.html · proyecto.html · servicios.html
-vajilla.html · cotizador.html · solicitud.html · confirmacion.html
+vajilla.html · cotizador.html · contacto.html · solicitud.html · confirmacion.html
 css/styles.css · js/app.js · img/
 ```
 
