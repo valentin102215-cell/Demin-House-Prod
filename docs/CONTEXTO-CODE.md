@@ -50,13 +50,6 @@ El entorno por defecto tiene acceso **limitado** a internet: npm y GitHub funcio
 | Concepto de escenas (sección 5) | Aprobado como plan; el Cotizador es la prioridad |
 | Fecha límite | No definida: avanzar por fases y reportar al cierre de cada una |
 
----|---|
-| Fotos propias del cliente | Fotos libres estilo Unsplash, mismas escenas que el prototipo |
-| Fecha límite del entregable | Avanzar por fases y reportar |
-| Aprobar el concepto de escenas anatomy (sección 5) | Construir primero el Cotizador (es el que pidió) |
-| Rangos de precio de ejemplo para el cotizador | Usar los de ejemplo de la sección 5.1, marcados como "Estimación de ejemplo" |
-| Activar GitHub Pages (Settings → Pages → Deploy from branch → `main` / root) | Pedírselo cuando la Fase A esté lista |
-
 ---
 
 ## 2. El proyecto y el alcance
