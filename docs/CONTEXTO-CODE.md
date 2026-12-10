@@ -309,3 +309,20 @@ La liga de GitHub Pages y el ZIP (`dist/`). El documento de evidencia no es nues
 - 2026-12-10 · Sesión de chat: se revisó el prototipo, se instalaron y probaron las skills, se creó el
   repo de contexto (CLAUDE.md, este documento, docs, scripts). Decisiones en la sección 1 (fotos las pasa
   Sergio en Code, precios ficticios, Pages al terminar la Fase A). Siguiente: **Fase A**.
+- 2026-12-10 · Sesión de Code (rama `fase-a-base`): **Fase A terminada.**
+  - Se leyó el prototipo publicado en el navegador: tipografía confirmada (**Italiana** para títulos,
+    **DM Sans** para texto), tokens medidos a 1440 y las 7 pantallas documentadas en
+    `prototipo-fase1.md` §3. Tres correcciones al brief: Vajilla son 4 piezas, la lista de Servicios 03
+    cierra con "Objetos decorativos" y la pantalla 7 es un split con foto, no una tarjeta centrada.
+  - Llegó el brief del dueño (`brief-cliente.md`): el seguimiento es **por WhatsApp**
+    (`https://wa.link/wv5t1o`), que el prototipo no muestra. Se suma sin quitar nada.
+  - `catalogo-y-precios.md`: servicios ampliados (bodas, XV años, planes comerciales) y precios
+    **ficticios** anclados en investigación del mercado mexicano.
+  - Construido: `docs/DESIGN.md`, `css/styles.css`, las 8 páginas, `js/app.js` y 22 fotos en `img/`.
+    Bootstrap 5.3.9 y las fuentes, locales. Verificado con Chrome por `file://`: 0 errores de consola,
+    0 desbordes en 1440/768/390, 0 enlaces rotos, flujo completo (cotizador → solicitud → confirmación)
+    y ZIP descomprimido abriendo con doble clic.
+  - Pendiente de Sergio: activar **GitHub Pages** (Settings → Pages → `main` / root) y, si quiere,
+    pasar fotos propias para reemplazar las de `media/`.
+  - Siguiente: **Fase B · el cotizador con la escena isométrica de anatomy** (hoy lleva una
+    ilustración provisional que ya reacciona a todos los controles).
