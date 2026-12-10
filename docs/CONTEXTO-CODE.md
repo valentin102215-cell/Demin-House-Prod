@@ -327,5 +327,20 @@ La liga de GitHub Pages y el ZIP (`dist/`). El documento de evidencia no es nues
     las 22 fotos, las fuentes, Bootstrap y `app.js` responden 200, sin errores de consola, y el
     cotizador recalcula bien sobre el sitio publicado.
   - Pendiente de Sergio, si quiere: pasar fotos propias para reemplazar las de `media/`.
-  - Siguiente: **Fase B · el cotizador con la escena isométrica de anatomy** (hoy lleva una
-    ilustración provisional que ya reacciona a todos los controles).
+  - **Fase B descartada por Sergio** (tiempo contra presupuesto): no se hace la escena Hero de
+    anatomy. La ilustración del cotizador se queda, mejorada.
+- 2026-12-10 · Sesión de Code (rama `fase-a-ajustes`): ajustes pedidos por Sergio tras ver el sitio.
+  - Instagram real en el footer: `https://www.instagram.com/puntofloral__`.
+  - **Entrada con desenfoque** en todo el sitio, copiando el recorrido medido de galahr.com
+    (opacidad, 36px, escala .985 y blur 7px en 900 ms). Documentada en `DESIGN.md` §4.
+  - **Proyecto destacado**: la foto ya no se recorta; se muestra completa y grande junto al texto.
+  - **Cotizador**: se amplió a los 3 servicios del prototipo (se sumaron Restaurante y Bar como
+    planes mensuales, y «Solo vajilla y mobiliario» como arreglo). `cotizador.html?servicio=…`
+    abre con ese servicio ya elegido desde Servicios, con una nota que lo explica.
+  - **Escena reescrita** con proyección isométrica real: los platos caen sobre el perímetro de la
+    mesa, cada comensal tiene su silla, y el camino floral sigue el eje largo. Pintado de atrás
+    hacia adelante.
+  - **WhatsApp**: el mensaje ya se copia con la cotización completa (todas las filas del resumen,
+    la estimación y, desde la confirmación, también los datos del formulario y la referencia).
+  - Rúbrica repasada contra el PDF original, página por página: cumple los 10 pasos.
+  - Siguiente: nada pendiente del lado técnico.

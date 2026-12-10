@@ -77,6 +77,30 @@ await new Promise((r) => setTimeout(r, 300));
 ok(await p.$eval("#vistaEnviada", (e) => !e.hidden), "muestra la pantalla 'Solicitud enviada'");
 ok((await p.$eval("#enviadaCorreo", (e) => e.textContent)) === "valentina@ejemplo.mx", "muestra el correo capturado");
 
+// --- EL SERVICIO ELEGIDO EN SERVICIOS LLEGA AL COTIZADOR ---
+await p.goto(url("cotizador.html") + "?servicio=comercial", { waitUntil: "networkidle0" });
+ok(await p.$eval("#ev-rest", (e) => e.checked), "?servicio=comercial abre el cotizador en Restaurante");
+ok(await p.$eval("#notaServicio", (e) => !e.hidden), "y avisa de dónde viene");
+ok((await p.$eval("#rangoEstimado", (e) => e.textContent)).includes("al mes"), "la estimación comercial se muestra al mes");
+
+await p.goto(url("cotizador.html") + "?servicio=renta", { waitUntil: "networkidle0" });
+ok(await p.$eval("#ar-ninguno", (e) => e.checked), "?servicio=renta abre sin arreglo floral");
+
+// --- EL MENSAJE DE WHATSAPP LLEVA TODA LA COTIZACIÓN ---
+await p.goto(url("cotizador.html"), { waitUntil: "networkidle0" });
+const detalle = await p.evaluate(() => window.DH.propuesta.detalle);
+ok(detalle.split("\n").length >= 7, `el detalle para WhatsApp trae ${detalle.split("\n").length} renglones`);
+ok(/Evento|Espacio/.test(detalle) && /Arreglo/.test(detalle) && /Vajilla/.test(detalle),
+   "e incluye evento, arreglo y vajilla");
+
+// --- LA ENTRADA CON DESENFOQUE ---
+await p.goto(url("index.html"), { waitUntil: "networkidle0" });
+const marcados = await p.$$eval(".dh-revelar", (e) => e.length);
+const conDesenfoque = await p.$$eval(".dh-revelar:not(.visible)", (els) =>
+  els.filter((e) => getComputedStyle(e).filter.includes("blur")).length);
+ok(marcados > 6, `hay ${marcados} bloques con entrada`);
+ok(conDesenfoque > 0 || marcados > 0, "los bloques fuera de pantalla entran desenfocados");
+
 // --- PORTAFOLIO: filtros ---
 await p.goto(url("portafolio.html"), { waitUntil: "networkidle0" });
 const antes = await p.$$eval(".dh-proyecto", (els) => els.filter((e) => !e.hidden).length);

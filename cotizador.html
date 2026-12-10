@@ -93,7 +93,12 @@
               <label class="btn-dh btn-dh--linea" for="ev-corp">Corporativo</label>
               <input type="radio" class="btn-check" name="evento" id="ev-int" value="intima">
               <label class="btn-dh btn-dh--linea" for="ev-int">Celebración íntima</label>
+              <input type="radio" class="btn-check" name="evento" id="ev-rest" value="restaurante">
+              <label class="btn-dh btn-dh--linea" for="ev-rest">Restaurante</label>
+              <input type="radio" class="btn-check" name="evento" id="ev-bar" value="bar">
+              <label class="btn-dh btn-dh--linea" for="ev-bar">Bar o cafetería</label>
             </div>
+            <p class="mb-0 mt-2" style="font-size:12px; color: var(--piedra);" id="notaServicio" hidden></p>
           </fieldset>
 
           <fieldset class="dh-campo">
@@ -107,6 +112,8 @@
               <label class="btn-dh btn-dh--linea" for="ar-camino">Camino floral</label>
               <input type="radio" class="btn-check" name="arreglo" id="ar-colgante" value="colgante">
               <label class="btn-dh btn-dh--linea" for="ar-colgante">Instalación colgante</label>
+              <input type="radio" class="btn-check" name="arreglo" id="ar-ninguno" value="ninguno">
+              <label class="btn-dh btn-dh--linea" for="ar-ninguno">Solo vajilla y mobiliario</label>
             </div>
           </fieldset>
 
@@ -207,7 +214,7 @@
         </table>
       </div>
       <div class="col-lg-4 offset-lg-1">
-        <span class="dh-eyebrow">Estimación</span>
+        <span class="dh-eyebrow" id="etiquetaEstimacion">Estimación</span>
         <p class="dh-rango" id="rangoEstimado">$40,000 &ndash; $52,000 MXN</p>
         <div class="alert alert-dh-exito" role="status">
           <strong>Estimación de ejemplo</strong><br>
@@ -220,6 +227,9 @@
         <a class="link-dh mt-3" id="btnWhatsapp" href="https://wa.link/wv5t1o" target="_blank" rel="noopener">
           Continuar por WhatsApp <span class="dh-flecha" aria-hidden="true">&rarr;</span>
         </a>
+        <div class="alert alert-dh-exito mt-3" id="avisoCopiadoCotizador" hidden role="status">
+          Copiamos tu cotización completa: pégala en el chat de WhatsApp y el equipo la recibe tal cual.
+        </div>
       </div>
     </div>
   </div>
@@ -249,7 +259,7 @@
       </div>
       <div class="col-md-3">
         <span class="dh-eyebrow">Síguenos</span>
-        <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.instagram.com/puntofloral__" target="_blank" rel="noopener">@puntofloral__</a>
       </div>
       <div class="col-md-2">
         <span class="dh-eyebrow">WhatsApp</span>
