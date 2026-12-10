@@ -102,6 +102,18 @@
   function $(sel, ctx) { return (ctx || document).querySelector(sel); }
   function $$(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
 
+  /** Variantes del color de la flor, para que los pétalos tengan volumen. */
+  function mezclar(hex, destino, cantidad) {
+    var n = parseInt(hex.replace("#", ""), 16);
+    var r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    r = Math.round(r + (destino - r) * cantidad);
+    g = Math.round(g + (destino - g) * cantidad);
+    b = Math.round(b + (destino - b) * cantidad);
+    return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+  }
+  function oscurecer(hex, f) { return mezclar(hex, 0, 1 - f); }
+  function aclarar(hex, f) { return mezclar(hex, 255, f); }
+
   function pesos(n) {
     return "$" + Math.round(n).toLocaleString("es-MX") + " MXN";
   }
@@ -147,43 +159,51 @@
     !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (puedeAnimar) document.documentElement.classList.add("js-revelar");
 
-  /* Bloques que entran con desenfoque, además de los marcados en el HTML.
-     Se salta el hero (se ve al cargar) y lo que ya esté dentro de otro bloque
-     revelado, para que nada se desenfoque dos veces. */
-  function marcarRevelados() {
-    var candidatos = ".dh-seccion .row, .dh-oscuro .dh-contenedor, .dh-destacado-foto, " +
-      ".dh-correo-hoja, .dh-tarjeta-paso2, .dh-footer .row";
-    $$(candidatos).forEach(function (el) {
-      if (el.closest(".dh-hero")) return;
-      if (el.classList.contains("dh-revelar")) return;
-      if (el.parentElement && el.parentElement.closest(".dh-revelar")) return;
-      if (el.querySelector(".dh-revelar")) return;
-      el.classList.add("dh-revelar");
-    });
-  }
-
   function activarRevelados() {
     if (!puedeAnimar) return;
-    marcarRevelados();
-    var elementos = $$(".dh-revelar");
-    if (!elementos.length) return;
+    var pendientes = $$(".dh-revelar");
+    if (!pendientes.length) return;
 
-    var observador = new IntersectionObserver(function (entradas) {
-      entradas.forEach(function (entrada) {
-        if (!entrada.isIntersecting) return;
-        entrada.target.classList.add("visible");
-        observador.unobserve(entrada.target);   // una sola vez, nunca se repite
-      });
-    }, { rootMargin: "0px 0px -10% 0px", threshold: 0.1 });
+    function revelar(el) {
+      el.classList.add("visible");
+      var i = pendientes.indexOf(el);
+      if (i > -1) pendientes.splice(i, 1);
+    }
 
-    elementos.forEach(function (el) { observador.observe(el); });
+    /* Repaso directo de lo que está a la vista. Es la red que garantiza que
+       ningún bloque se quede invisible: con el observador, el pie de página y
+       los cierres oscuros se quedaban atrás. */
+    var ultimo = 0;
+    function repasar() {
+      ultimo = Date.now();
+      for (var i = pendientes.length - 1; i >= 0; i--) {
+        var caja = pendientes[i].getBoundingClientRect();
+        if (caja.top < window.innerHeight * 0.92 && caja.bottom > 0) revelar(pendientes[i]);
+      }
+      if (!pendientes.length) {
+        window.removeEventListener("scroll", alMover);
+        window.removeEventListener("resize", alMover);
+      }
+    }
+    /* Sin requestAnimationFrame a propósito: en pestañas en segundo plano no
+       se dispara, y entonces hay bloques que nunca aparecerían. */
+    function alMover() {
+      if (Date.now() - ultimo > 60) repasar();
+    }
 
-    /* Red de seguridad: más vale verlo sin animación que no verlo. */
+    window.addEventListener("scroll", alMover, { passive: true });
+    window.addEventListener("resize", alMover);
+    repasar();                       // lo que ya se ve al cargar
+    window.setTimeout(repasar, 300); // por si las fuentes movieron el layout
+
+    /* Red de seguridad: a los 3 segundos se revela todo lo que quede, mire
+       donde mire el usuario. Vale mil veces más ver el contenido sin animación
+       que arriesgarse a que un bloque se quede invisible. */
     window.setTimeout(function () {
-      $$(".dh-revelar:not(.visible)").forEach(function (el) {
-        if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add("visible");
-      });
-    }, 2500);
+      while (pendientes.length) revelar(pendientes[0]);
+      window.removeEventListener("scroll", alMover);
+      window.removeEventListener("resize", alMover);
+    }, 3000);
   }
 
   /* ======================================================================
@@ -443,7 +463,14 @@
 
       function pintarEscena(e) {
         var paleta = cat.paletas[e.paleta];
-        var mesa = MESAS[cat.eventos[e.evento].mesa] || MESAS.imperial;
+        var base = MESAS[cat.eventos[e.evento].mesa] || MESAS.imperial;
+
+        /* Con arreglo, la mesa se hace más ancha: el centro necesita su espacio
+           y los platos no tienen por qué quedar aplastados contra las flores. */
+        var mesa = { forma: base.forma, alto: base.alto };
+        var aire = e.arreglo === "ninguno" ? 0 : (e.arreglo === "camino" ? 26 : 20);
+        if (base.forma === "rect") { mesa.largo = base.largo; mesa.ancho = base.ancho + aire; }
+        else { mesa.radio = base.radio + aire * 0.7; }
         var flor = paleta.flor, hoja = paleta.hoja;
         var MADERA = "#D9CDBC", CANTO = "#BFB09B", SILLA = "#C4B6A2";
 
@@ -499,34 +526,97 @@
             '<ellipse cx="' + (px[0] + 15).toFixed(1) + '" cy="' + (py - 4).toFixed(1) + '" rx="3.4" ry="4.6" fill="#EDE6DA" opacity=".95"/>' });
         });
 
-        /* ---------- arreglo floral ---------- */
-        function ramo(cx, cy, escala, conHoja) {
-          var g = "";
-          if (conHoja !== false) {
-            g += '<ellipse cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" rx="' + (26 * escala).toFixed(1) +
-                 '" ry="' + (11 * escala).toFixed(1) + '" fill="' + hoja + '" transform="rotate(' + ANGULO + ' ' +
-                 cx.toFixed(1) + ' ' + cy.toFixed(1) + ')"/>';
+        /* ---------- flores ------------------------------------------------
+           Cada especie se dibuja con su forma: pétalos en capas para la rosa y
+           la peonía, pétalos puntiagudos para el lisianthus, racimo de puntos
+           para la gypsophila y espiga para la seca. ----------------------- */
+        var sombraFlor = oscurecer(flor, 0.88), luzFlor = aclarar(flor, 0.55);
+
+        function petalos(cx, cy, r, n, rx, ry, color, giro) {
+          var g = "", c = cx.toFixed(1), y = cy.toFixed(1);
+          for (var i = 0; i < n; i++) {
+            g += '<ellipse cx="' + c + '" cy="' + (cy - r * 0.5).toFixed(1) +
+                 '" rx="' + rx.toFixed(1) + '" ry="' + ry.toFixed(1) + '" fill="' + color +
+                 '" transform="rotate(' + (giro + (360 / n) * i).toFixed(1) + ' ' + c + ' ' + y + ')"/>';
           }
-          var puntos = [[-11, -3, 7], [0, -7, 8.5], [11, -2, 6.5], [-4, 2, 5.5], [6, 3, 5]];
-          puntos.forEach(function (d) {
-            g += '<circle cx="' + (cx + d[0] * escala).toFixed(1) + '" cy="' + (cy + d[1] * escala).toFixed(1) +
-                 '" r="' + (d[2] * escala).toFixed(1) + '" fill="' + flor + '"/>';
+          return g;
+        }
+
+        function unaFlor(cx, cy, r, tipo) {
+          var c = cx.toFixed(1), y = cy.toFixed(1), g = "";
+          switch (tipo) {
+            case "peonia":
+              g += petalos(cx, cy, r, 9, r * 0.50, r * 0.44, sombraFlor, 0);
+              g += petalos(cx, cy, r * 0.74, 7, r * 0.38, r * 0.34, flor, 25);
+              g += petalos(cx, cy, r * 0.44, 5, r * 0.26, r * 0.24, luzFlor, 12);
+              return g;
+            case "lisianthus":
+              g += petalos(cx, cy, r, 5, r * 0.40, r * 0.52, flor, 0);
+              g += '<circle cx="' + c + '" cy="' + y + '" r="' + (r * 0.20).toFixed(1) + '" fill="' + sombraFlor + '"/>';
+              return g;
+            case "gypsophila":
+              var nube = [[0, 0, .34], [-.55, -.22, .26], [.55, -.18, .26], [-.3, .3, .22],
+                          [.34, .32, .22], [0, -.52, .24], [-.7, .12, .18], [.72, .1, .18]];
+              nube.forEach(function (d) {
+                g += '<circle cx="' + (cx + d[0] * r).toFixed(1) + '" cy="' + (cy + d[1] * r).toFixed(1) +
+                     '" r="' + (d[2] * r).toFixed(1) + '" fill="' + flor + '"/>';
+              });
+              return g;
+            case "seca":
+              g += '<ellipse cx="' + c + '" cy="' + (cy - r * 0.35).toFixed(1) + '" rx="' + (r * 0.34).toFixed(1) +
+                   '" ry="' + (r * 0.95).toFixed(1) + '" fill="' + flor + '"/>';
+              g += '<ellipse cx="' + c + '" cy="' + (cy - r * 0.5).toFixed(1) + '" rx="' + (r * 0.16).toFixed(1) +
+                   '" ry="' + (r * 0.6).toFixed(1) + '" fill="' + luzFlor + '"/>';
+              return g;
+            case "rosa":
+              g += petalos(cx, cy, r, 6, r * 0.48, r * 0.40, sombraFlor, 0);
+              g += petalos(cx, cy, r * 0.68, 5, r * 0.34, r * 0.30, flor, 32);
+              g += '<circle cx="' + c + '" cy="' + y + '" r="' + (r * 0.20).toFixed(1) + '" fill="' + luzFlor + '"/>';
+              return g;
+            default:   /* flor de temporada: margarita */
+              g += petalos(cx, cy, r, 7, r * 0.26, r * 0.48, flor, 0);
+              g += '<circle cx="' + c + '" cy="' + y + '" r="' + (r * 0.26).toFixed(1) + '" fill="' + sombraFlor + '"/>';
+              return g;
+          }
+        }
+
+        /* Un ramo: follaje debajo y tres flores de la especie elegida. */
+        function ramo(cx, cy, escala) {
+          var g = '<ellipse cx="' + cx.toFixed(1) + '" cy="' + (cy + 4 * escala).toFixed(1) +
+                  '" rx="' + (27 * escala).toFixed(1) + '" ry="' + (11 * escala).toFixed(1) + '" fill="' + hoja +
+                  '" transform="rotate(' + ANGULO + ' ' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ')"/>';
+          g += '<ellipse cx="' + (cx - 20 * escala).toFixed(1) + '" cy="' + (cy + 1 * escala).toFixed(1) +
+               '" rx="' + (11 * escala).toFixed(1) + '" ry="' + (5 * escala).toFixed(1) + '" fill="' + hoja + '"/>';
+          g += '<ellipse cx="' + (cx + 20 * escala).toFixed(1) + '" cy="' + (cy + 2 * escala).toFixed(1) +
+               '" rx="' + (11 * escala).toFixed(1) + '" ry="' + (5 * escala).toFixed(1) + '" fill="' + hoja + '"/>';
+          [[-13, -2, 9], [1, -8, 11], [13, 0, 8.5]].forEach(function (d) {
+            g += unaFlor(cx + d[0] * escala, cy + d[1] * escala, d[2] * escala, e.flor);
           });
           return g;
         }
 
         if (e.arreglo === "camino") {
-          /* camino continuo siguiendo el eje largo de la mesa */
-          var largo = mesa.forma === "rect" ? mesa.largo - 50 : mesa.radio * 1.2;
-          var pasos = Math.max(6, Math.round(largo / 18));
-          for (var i = 0; i <= pasos; i++) {
+          /* Camino continuo sobre el eje largo: primero el follaje, y encima
+             flores de tres especies en tamaños distintos, para que se lea como
+             un camino de verdad y no como una fila de puntos iguales. */
+          var largo = mesa.forma === "rect" ? mesa.largo - 46 : mesa.radio * 1.3;
+          var pasos = Math.max(8, Math.round(largo / 15));
+          var acompana = e.flor === "gypsophila" ? "rosa" : "gypsophila";
+          var tercera = (e.flor === "rosa" || e.flor === "peonia") ? "lisianthus" : "rosa";
+          var i;
+          for (i = 0; i <= pasos; i++) {
             var tx = -largo / 2 + (largo * i) / pasos;
-            var q = iso(tx, (i % 2 ? 4 : -4));
-            piezas.push({ y: q[1], svg:
-              '<ellipse cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" rx="17" ry="8" fill="' + hoja +
-              '" transform="rotate(' + ANGULO + ' ' + q[0].toFixed(1) + ' ' + q[1].toFixed(1) + ')"/>' +
-              '<circle cx="' + (q[0] + (i % 3 - 1) * 5).toFixed(1) + '" cy="' + (q[1] - 5).toFixed(1) +
-              '" r="' + (i % 2 ? 6.5 : 5).toFixed(1) + '" fill="' + flor + '"/>' });
+            var qh = iso(tx, (i % 2 ? 5 : -5));
+            piezas.push({ y: qh[1] - 0.5, svg:
+              '<ellipse cx="' + qh[0].toFixed(1) + '" cy="' + qh[1].toFixed(1) + '" rx="16" ry="7.5" fill="' + hoja +
+              '" transform="rotate(' + ANGULO + ' ' + qh[0].toFixed(1) + ' ' + qh[1].toFixed(1) + ')"/>' });
+          }
+          for (i = 0; i <= pasos; i++) {
+            var fx = -largo / 2 + (largo * i) / pasos;
+            var q = iso(fx, (i % 3 - 1) * 5);
+            var tipo = i % 3 === 0 ? e.flor : (i % 3 === 1 ? acompana : tercera);
+            var radio = i % 3 === 0 ? 9 : (i % 3 === 1 ? 6.5 : 7.5);
+            piezas.push({ y: q[1], svg: unaFlor(q[0], q[1] - 4, radio, tipo) });
           }
         } else if (e.arreglo === "alto") {
           var base = iso(0, 0);
@@ -534,7 +624,7 @@
             '<ellipse cx="' + base[0].toFixed(1) + '" cy="' + base[1].toFixed(1) + '" rx="20" ry="9" fill="#CFC2AE"/>' +
             '<rect x="' + (base[0] - 3).toFixed(1) + '" y="' + (base[1] - 62).toFixed(1) + '" width="6" height="62" fill="#C6B6A0"/>' +
             '<ellipse cx="' + base[0].toFixed(1) + '" cy="' + (base[1] - 62).toFixed(1) + '" rx="16" ry="7" fill="#C6B6A0"/>' +
-            ramo(base[0], base[1] - 72, 1.25) });
+            ramo(base[0], base[1] - 74, 1.5) });
         } else if (e.arreglo === "colgante") {
           var techo = ISO.cy - 118;
           var col = '<path d="M' + (ISO.cx - 120) + ' ' + techo + ' L' + (ISO.cx + 120) + ' ' + techo +
@@ -548,7 +638,8 @@
           piezas.push({ y: techo, svg: col });
         } else if (e.arreglo !== "ninguno") {
           var c0 = iso(0, 0);
-          piezas.push({ y: c0[1], svg: ramo(c0[0], c0[1] - 6, 1) });
+          var tamano = mesa.forma === "circ" ? (mesa.radio > 70 ? 1.55 : 1.15) : 1.65;
+          piezas.push({ y: c0[1], svg: ramo(c0[0], c0[1] - 8, tamano) });
         }
 
         /* ---------- velas ---------- */
@@ -566,12 +657,23 @@
 
         /* ---------- pintado de atrás hacia adelante ---------- */
         piezas.sort(function (a, b) { return a.y - b.y; });
+
+        /* La cámara se aleja según lo que haya sobre la mesa: el camino floral
+           se aprecia de lejos, como una mesa vista desde el otro lado del salón. */
+        var CAMARA = { camino: 0.82, colgante: 0.86, alto: 0.90 };
+        var zoom = CAMARA[e.arreglo] || 0.96;
+        if (e.invitados > 90 && mesa.forma === "rect") zoom *= 0.95;
+        var pivoteX = ISO.cx, pivoteY = ISO.cy + 30;
+
         var svg = $("#escenaMesa").querySelector("svg");
         svg.innerHTML =
-          '<g>' + sombra + '</g>' +
-          '<g id="escenaMesaForma">' + tablero + '</g>' +
-          '<g id="escenaPiezas">' + piezas.map(function (q) { return q.svg; }).join("") + '</g>' +
-          '<g id="escenaArreglo"></g>';
+          '<g transform="translate(' + pivoteX + ' ' + pivoteY + ') scale(' + zoom.toFixed(3) +
+          ') translate(' + (-pivoteX) + ' ' + (-pivoteY) + ')">' +
+            '<g>' + sombra + '</g>' +
+            '<g id="escenaMesaForma">' + tablero + '</g>' +
+            '<g id="escenaPiezas">' + piezas.map(function (q) { return q.svg; }).join("") + '</g>' +
+            '<g id="escenaArreglo"></g>' +
+          '</g>';
       }
 
       function actualizar() {

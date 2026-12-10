@@ -10,7 +10,7 @@ const p = await nav.newPage();
 await p.setViewport({ width: 1440, height: 900 });
 const fallos = [];
 
-for (const pagina of ["index", "portafolio", "proyecto", "servicios", "vajilla", "cotizador", "solicitud", "confirmacion"]) {
+for (const pagina of ["index", "portafolio", "proyecto", "servicios", "vajilla", "cotizador", "contacto", "solicitud", "confirmacion"]) {
   const errores = [];
   p.removeAllListeners();
   p.on("console", (m) => { if (m.type() === "error") errores.push("consola: " + m.text()); });

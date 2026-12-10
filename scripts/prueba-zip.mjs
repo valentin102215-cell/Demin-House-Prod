@@ -13,7 +13,7 @@ const fallos = [];
 p.on("pageerror", (e) => fallos.push("JS: " + e.message));
 p.on("requestfailed", (r) => fallos.push("no cargó: " + r.url().split("/").pop()));
 
-for (const pagina of ["index", "portafolio", "proyecto", "servicios", "vajilla", "cotizador", "solicitud", "confirmacion"]) {
+for (const pagina of ["index", "portafolio", "proyecto", "servicios", "vajilla", "cotizador", "contacto", "solicitud", "confirmacion"]) {
   await p.goto(BASE + pagina + ".html", { waitUntil: "networkidle0" });
   /* Las fotos llevan loading="lazy". Para comprobar que los archivos existen
      se fuerzan todas a carga inmediata y se espera a que terminen. */
