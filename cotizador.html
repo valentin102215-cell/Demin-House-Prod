@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diseña tu mesa · Demin House</title>
+<meta name="description" content="Arma tu propuesta: elige evento, flor, paleta y vajilla, y recibe una estimación de ejemplo al instante.">
+<link rel="icon" href="img/logo.svg">
+<link rel="stylesheet" href="css/bootstrap.min.css">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header class="dh-header sticky-top">
+  <nav class="navbar navbar-expand-lg dh-contenedor py-0" aria-label="Navegación principal">
+    <a class="navbar-brand dh-logo me-auto" href="index.html">Demin<span>House</span></a>
+
+    <button class="navbar-toggler border-0 shadow-none p-2" type="button"
+            data-bs-toggle="offcanvas" data-bs-target="#menuMovil"
+            aria-controls="menuMovil" aria-label="Abrir el menú">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="menuMovil" aria-labelledby="menuMovilTitulo">
+      <div class="offcanvas-header">
+        <h2 class="offcanvas-title dh-eyebrow mb-0" id="menuMovilTitulo">Menú</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+      </div>
+      <div class="offcanvas-body align-items-lg-center justify-content-lg-end">
+        <ul class="navbar-nav align-items-lg-center mb-3 mb-lg-0">
+          <li class="nav-item"><a class="dh-nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="dh-nav-link" href="portafolio.html">Portafolio</a></li>
+          <li class="nav-item"><a class="dh-nav-link" href="servicios.html">Servicios</a></li>
+          <li class="nav-item"><a class="dh-nav-link" href="vajilla.html">Vajilla y mobiliario</a></li>
+          <li class="nav-item"><a class="dh-nav-link dh-nav-link--destacado activo" href="cotizador.html" aria-current="page">Diseña tu mesa</a></li>
+          <li class="nav-item"><a class="dh-nav-link" href="#contacto">Contacto</a></li>
+        </ul>
+        <a class="btn-dh ms-lg-3" href="solicitud.html">Solicitar una propuesta <span class="dh-flecha" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </nav>
+</header>
+<main>
+
+<section class="dh-seccion pb-4">
+  <div class="dh-contenedor">
+    <div class="row align-items-start">
+      <div class="col-lg-2"><span class="dh-eyebrow">Diseña tu mesa</span></div>
+      <div class="col-lg-6"><h1>Arma tu propuesta, <em class="dh-italica">pieza por pieza.</em></h1></div>
+      <div class="col-lg-4">
+        <p class="dh-entrada">Elige el evento, la flor y las piezas. La mesa se transforma contigo y te damos una estimación de ejemplo al instante.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pb-5">
+  <div class="dh-contenedor">
+    <div class="row g-5">
+
+      <!-- Escena + lectura en vivo -->
+      <div class="col-lg-6">
+        <div class="dh-escena-caja">
+          <div id="escenaMesa" class="dh-escena" aria-hidden="true">
+            <svg viewBox="0 0 520 360" width="100%" height="100%" role="presentation">
+              <ellipse cx="260" cy="300" rx="190" ry="34" fill="#E3D8CA" opacity=".55"/>
+              <g id="escenaMesaForma">
+                <path d="M110 215 L260 160 L410 215 L260 270 Z" fill="#D9CDBC"/>
+                <path d="M110 215 L260 270 L260 286 L110 231 Z" fill="#C9BCA9"/>
+                <path d="M410 215 L260 270 L260 286 L410 231 Z" fill="#BFB09B"/>
+              </g>
+              <g id="escenaPiezas" fill="#FAF7F2" stroke="#C9BCA9" stroke-width="1"></g>
+              <g id="escenaArreglo"></g>
+            </svg>
+          </div>
+          <p class="dh-lectura" id="lecturaEnVivo">Mesa imperial · 80 invitados · Centro bajo · Rosa garden · Paleta marfil</p>
+        </div>
+      </div>
+
+      <!-- Controles -->
+      <div class="col-lg-6">
+        <form id="formCotizador" novalidate>
+
+          <fieldset class="dh-campo">
+            <legend class="dh-label">Tipo de evento</legend>
+            <div class="d-flex flex-wrap gap-2" role="group">
+              <input type="radio" class="btn-check" name="evento" id="ev-boda" value="boda" checked>
+              <label class="btn-dh btn-dh--linea" for="ev-boda">Boda</label>
+              <input type="radio" class="btn-check" name="evento" id="ev-xv" value="xv">
+              <label class="btn-dh btn-dh--linea" for="ev-xv">XV años</label>
+              <input type="radio" class="btn-check" name="evento" id="ev-corp" value="corporativo">
+              <label class="btn-dh btn-dh--linea" for="ev-corp">Corporativo</label>
+              <input type="radio" class="btn-check" name="evento" id="ev-int" value="intima">
+              <label class="btn-dh btn-dh--linea" for="ev-int">Celebración íntima</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="dh-campo">
+            <legend class="dh-label">Tipo de arreglo</legend>
+            <div class="d-flex flex-wrap gap-2" role="group">
+              <input type="radio" class="btn-check" name="arreglo" id="ar-bajo" value="bajo" checked>
+              <label class="btn-dh btn-dh--linea" for="ar-bajo">Centro bajo</label>
+              <input type="radio" class="btn-check" name="arreglo" id="ar-alto" value="alto">
+              <label class="btn-dh btn-dh--linea" for="ar-alto">Alto con candelabro</label>
+              <input type="radio" class="btn-check" name="arreglo" id="ar-camino" value="camino">
+              <label class="btn-dh btn-dh--linea" for="ar-camino">Camino floral</label>
+              <input type="radio" class="btn-check" name="arreglo" id="ar-colgante" value="colgante">
+              <label class="btn-dh btn-dh--linea" for="ar-colgante">Instalación colgante</label>
+            </div>
+          </fieldset>
+
+          <div class="row">
+            <div class="col-sm-6">
+              <div class="dh-campo">
+                <label class="dh-label" for="flor">Flor principal</label>
+                <select class="dh-select" id="flor" name="flor">
+                  <option value="temporada">Flor de temporada</option>
+                  <option value="rosa" selected>Rosa garden</option>
+                  <option value="peonia">Peonía</option>
+                  <option value="lisianthus">Lisianthus</option>
+                  <option value="gypsophila">Gypsophila</option>
+                  <option value="seca">Seca / pampas</option>
+                </select>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="dh-campo">
+                <label class="dh-label" for="vajilla">Vajilla y textiles</label>
+                <select class="dh-select" id="vajilla" name="vajilla">
+                  <option value="arena" selected>Colección Arena</option>
+                  <option value="jarra">Jarra Forma</option>
+                  <option value="humo">Cristal Humo</option>
+                  <option value="lino">Lino Crudo</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <fieldset class="dh-campo">
+            <legend class="dh-label">Paleta de color</legend>
+            <div class="d-flex flex-wrap gap-2 dh-paletas" role="group">
+              <input type="radio" class="btn-check" name="paleta" id="pa-marfil" value="marfil" checked>
+              <label class="dh-swatch" for="pa-marfil" style="--_c:#F3EDE4;">Marfil</label>
+              <input type="radio" class="btn-check" name="paleta" id="pa-rubor" value="rubor">
+              <label class="dh-swatch" for="pa-rubor" style="--_c:#E6C9C2;">Rubor</label>
+              <input type="radio" class="btn-check" name="paleta" id="pa-terracota" value="terracota">
+              <label class="dh-swatch" for="pa-terracota" style="--_c:#C98A6B;">Terracota</label>
+              <input type="radio" class="btn-check" name="paleta" id="pa-salvia" value="salvia">
+              <label class="dh-swatch" for="pa-salvia" style="--_c:#A7B5A0;">Verde salvia</label>
+              <input type="radio" class="btn-check" name="paleta" id="pa-blanco" value="blanco">
+              <label class="dh-swatch" for="pa-blanco" style="--_c:#FFFFFF;">Monocromo</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="dh-campo">
+            <legend class="dh-label">Follaje y detalles</legend>
+            <div class="d-flex flex-wrap gap-4">
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" role="switch" id="eucalipto" checked>
+                <label class="form-check-label" for="eucalipto">Eucalipto</label>
+              </div>
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" role="switch" id="helecho">
+                <label class="form-check-label" for="helecho">Helecho</label>
+              </div>
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" role="switch" id="olivo">
+                <label class="form-check-label" for="olivo">Olivo</label>
+              </div>
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" role="switch" id="velas" checked>
+                <label class="form-check-label" for="velas">Velas altas</label>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="dh-campo">
+            <label class="dh-label" for="invitados">Cantidad de invitados</label>
+            <div class="d-flex align-items-center gap-3">
+              <input type="range" class="form-range" id="invitados" name="invitados" min="2" max="120" step="2" value="80">
+              <output class="dh-conteo" id="invitadosValor" for="invitados">80</output>
+            </div>
+            <p class="mb-0 mt-2" style="font-size:12px; color: var(--piedra);" id="conteoMesas">8 mesas de 10 invitados</p>
+          </div>
+
+          <div class="form-check form-switch dh-campo">
+            <input class="form-check-input" type="checkbox" role="switch" id="temporadaAlta">
+            <label class="form-check-label" for="temporadaAlta">Mi evento cae en temporada alta (diciembre, octubre o fin de quincena)</label>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Resumen y estimación -->
+<section class="dh-seccion dh-seccion--arena">
+  <div class="dh-contenedor">
+    <div class="row g-5">
+      <div class="col-lg-7">
+        <span class="dh-eyebrow">Tu propuesta</span>
+        <h2 class="mb-4">Así va quedando tu <em class="dh-italica">mesa.</em></h2>
+        <table class="dh-tabla">
+          <caption class="visually-hidden">Resumen de la propuesta que armaste</caption>
+          <tbody id="tablaResumen"></tbody>
+        </table>
+      </div>
+      <div class="col-lg-4 offset-lg-1">
+        <span class="dh-eyebrow">Estimación</span>
+        <p class="dh-rango" id="rangoEstimado">$40,000 &ndash; $52,000 MXN</p>
+        <div class="alert alert-dh-exito" role="status">
+          <strong>Estimación de ejemplo</strong><br>
+          La propuesta final la prepara el equipo de Demin House a partir de tu concepto, la
+          disponibilidad de la flor y la sede.
+        </div>
+        <a class="btn-dh btn-dh--ancho mt-3" id="btnSolicitarPropuesta" href="solicitud.html">
+          Solicitar esta propuesta <span class="dh-flecha" aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="link-dh mt-3" id="btnWhatsapp" href="https://wa.link/wv5t1o" target="_blank" rel="noopener">
+          Continuar por WhatsApp <span class="dh-flecha" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dh-oscuro dh-seccion" id="contacto">
+  <div class="dh-contenedor text-center">
+    <span class="dh-eyebrow">Hablemos de tu próxima ocasión</span>
+    <h2>Creemos algo <em class="dh-italica">extraordinario.</em></h2>
+    <a class="btn-dh btn-dh--claro mt-4" href="solicitud.html">Solicitar una propuesta <span class="dh-flecha" aria-hidden="true">&rarr;</span></a>
+  </div>
+</section>
+
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="dh-footer">
+  <div class="dh-contenedor py-5">
+    <div class="row gy-4 align-items-start">
+      <div class="col-md-4">
+        <span class="dh-logo">Demin<span>House</span></span>
+      </div>
+      <div class="col-md-3">
+        <span class="dh-eyebrow">Escríbenos</span>
+        <a href="mailto:hola@deminhouse.mx">hola@deminhouse.mx</a>
+      </div>
+      <div class="col-md-3">
+        <span class="dh-eyebrow">Síguenos</span>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+      <div class="col-md-2">
+        <span class="dh-eyebrow">WhatsApp</span>
+        <a class="dh-whatsapp" href="https://wa.link/wv5t1o" target="_blank" rel="noopener">Escríbenos</a>
+      </div>
+    </div>
+    <p class="mt-5 mb-0" style="font-size:12px;">© 2025 Demin House</p>
+  </div>
+</footer>
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portafolio · Demin House</title>
+<meta name="description" content="Proyectos de diseño floral y ambientación de Demin House: mesas para eventos sociales y corporativos, restaurantes, bares y cafeterías.">
+<link rel="icon" href="img/logo.svg">
+<link rel="stylesheet" href="css/bootstrap.min.css">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header class="dh-header sticky-top">
+  <nav class="navbar navbar-expand-lg dh-contenedor py-0" aria-label="Navegación principal">
+    <a class="navbar-brand dh-logo me-auto" href="index.html">Demin<span>House</span></a>
+
+    <button class="navbar-toggler border-0 shadow-none p-2" type="button"
+            data-bs-toggle="offcanvas" data-bs-target="#menuMovil"
+            aria-controls="menuMovil" aria-label="Abrir el menú">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="menuMovil" aria-labelledby="menuMovilTitulo">
+      <div class="offcanvas-header">
+        <h2 class="offcanvas-title dh-eyebrow mb-0" id="menuMovilTitulo">Menú</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+      </div>
+      <div class="offcanvas-body align-items-lg-center justify-content-lg-end">
+        <ul class="navbar-nav align-items-lg-center mb-3 mb-lg-0">
+          <li class="nav-item"><a class="dh-nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="dh-nav-link activo" href="portafolio.html" aria-current="page">Portafolio</a></li>
+          <li class="nav-item"><a class="dh-nav-link" href="servicios.html">Servicios</a></li>
+          <li class="nav-item"><a class="dh-nav-link" href="vajilla.html">Vajilla y mobiliario</a></li>
+          <li class="nav-item"><a class="dh-nav-link dh-nav-link--destacado" href="cotizador.html">Diseña tu mesa</a></li>
+          <li class="nav-item"><a class="dh-nav-link" href="#contacto">Contacto</a></li>
+        </ul>
+        <a class="btn-dh ms-lg-3" href="solicitud.html">Solicitar una propuesta <span class="dh-flecha" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </nav>
+</header>
+<main>
+
+<section class="dh-seccion">
+  <div class="dh-contenedor">
+    <div class="row align-items-end mb-5">
+      <div class="col-lg-2"><span class="dh-eyebrow">Una selección de nuestro trabajo</span></div>
+      <div class="col-lg-6"><h1 class="dh-display-xl">Portafolio<em class="dh-italica">.</em></h1></div>
+      <div class="col-lg-4">
+        <p class="dh-entrada">Cada proyecto nace de una historia distinta. Diseñamos espacios que se sienten tan únicos como quienes los habitan.</p>
+      </div>
+    </div>
+
+    <div class="border-top border-bottom py-2 mb-5" style="border-color: var(--borde) !important;">
+      <nav class="d-flex flex-wrap" aria-label="Filtrar proyectos por categoría">
+        <button type="button" class="dh-filtro activo" data-filtro="todos">Todos</button>
+        <button type="button" class="dh-filtro" data-filtro="mesas-sociales">Mesas para eventos sociales</button>
+        <button type="button" class="dh-filtro" data-filtro="corporativos">Eventos corporativos</button>
+        <button type="button" class="dh-filtro" data-filtro="restaurantes">Ambientación de restaurantes</button>
+        <button type="button" class="dh-filtro" data-filtro="bares">Ambientación de bares y cafeterías</button>
+      </nav>
+    </div>
+
+    <div class="row g-4 g-lg-5" id="rejillaProyectos">
+        <div class="col-md-6 col-lg-4 dh-proyecto" data-categoria="mesas-sociales">
+          <article class="card dh-card dh-revelar">
+            <div class="dh-foto dh-ratio-retrato position-relative">
+              <span class="dh-insignia">01</span>
+              <img src="img/portafolio-01-cena-entre-jardines.jpg" width="1200" height="1800" loading="lazy" alt="Mesa larga en marfil con cristal y follaje silvestre">
+            </div>
+            <div class="card-body">
+              <span class="dh-eyebrow">Mesas para eventos sociales</span>
+              <h3>Cena entre jardines</h3>
+              <p>Una mesa orgánica en marfil, cristal y follaje silvestre.</p>
+              <div class="d-flex gap-4 flex-wrap">
+                <a class="link-dh" href="proyecto.html?id=01">Ver el proyecto <span class="dh-flecha" aria-hidden="true">&rarr;</span></a>
+                <button type="button" class="link-dh border-0 bg-transparent dh-vista-rapida"
+                        data-bs-toggle="modal" data-bs-target="#modalProyecto"
+                        data-titulo="Cena entre jardines" data-categoria="Mesas para eventos sociales" data-descripcion="Una mesa orgánica en marfil, cristal y follaje silvestre."
+                        data-foto="img/portafolio-01-cena-entre-jardines.jpg" data-id="01">
+                  Vista rápida
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4 dh-proyecto mt-lg-5" data-categoria="corporativos">
+          <article class="card dh-card dh-revelar">
+            <div class="dh-foto dh-ratio-retrato position-relative">
+              <span class="dh-insignia">02</span>
+              <img src="img/portafolio-02-encuentro-nomada.jpg" width="1200" height="1800" loading="lazy" alt="Mesa de cena corporativa con montaje sobrio y contemporáneo">
+            </div>
+            <div class="card-body">
+              <span class="dh-eyebrow">Eventos corporativos</span>
+              <h3>Encuentro Nómada</h3>
+              <p>Sobriedad contemporánea para una cena de marca.</p>
+              <div class="d-flex gap-4 flex-wrap">
+                <a class="link-dh" href="proyecto.html?id=02">Ver el proyecto <span class="dh-flecha" aria-hidden="true">&rarr;</span></a>
+                <button type="button" class="link-dh border-0 bg-transparent dh-vista-rapida"
+                        data-bs-toggle="modal" data-bs-target="#modalProyecto"
+                        data-titulo="Encuentro Nómada" data-categoria="Eventos corporativos" data-descripcion="Sobriedad contemporánea para una cena de marca."
+                        data-foto="img/portafolio-02-encuentro-nomada.jpg" data-id="02">
+                  Vista rápida
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4 dh-proyecto" data-categoria="restaurantes">
+          <article class="card dh-card dh-revelar">
+            <div class="dh-foto dh-ratio-retrato position-relative">
+              <span class="dh-insignia">03</span>
+              <img src="img/portafolio-03-casa-oliva.jpg" width="1200" height="1800" loading="lazy" alt="Rincón de restaurante con cerámica y flores de temporada">
+            </div>
+            <div class="card-body">
+              <span class="dh-eyebrow">Ambientación de restaurantes</span>
+              <h3>Casa Oliva</h3>
+              <p>Ritmo natural, cerámica y flor de temporada.</p>
+              <div class="d-flex gap-4 flex-wrap">
+                <a class="link-dh" href="proyecto.html?id=03">Ver el proyecto <span class="dh-flecha" aria-hidden="true">&rarr;</span></a>
+                <button type="button" class="link-dh border-0 bg-transparent dh-vista-rapida"
+                        data-bs-toggle="modal" data-bs-target="#modalProyecto"
+                        data-titulo="Casa Oliva" data-categoria="Ambientación de restaurantes" data-descripcion="Ritmo natural, cerámica y flor de temporada."
+                        data-foto="img/portafolio-03-casa-oliva.jpg" data-id="03">
+                  Vista rápida
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4 dh-proyecto" data-categoria="mesas-sociales">
+          <article class="card dh-card dh-revelar">
+            <div class="dh-foto dh-ratio-retrato position-relative">
+              <span class="dh-insignia">04</span>
+              <img src="img/portafolio-04-celebracion-intima.jpg" width="1200" height="1800" loading="lazy" alt="Mesa íntima iluminada por velas con flores cálidas">
+            </div>
+            <div class="card-body">
+              <span class="dh-eyebrow">Mesas para eventos sociales</span>
+              <h3>Celebración íntima</h3>
+              <p>Una composición cálida a la luz de las velas.</p>
+              <div class="d-flex gap-4 flex-wrap">
+                <a class="link-dh" href="proyecto.html?id=04">Ver el proyecto <span class="dh-flecha" aria-hidden="true">&rarr;</span></a>
+                <button type="button" class="link-dh border-0 bg-transparent dh-vista-rapida"
+                        data-bs-toggle="modal" data-bs-target="#modalProyecto"
+                        data-titulo="Celebración íntima" data-categoria="Mesas para eventos sociales" data-descripcion="Una composición cálida a la luz de las velas."
+                        data-foto="img/portafolio-04-celebracion-intima.jpg" data-id="04">
+                  Vista rápida
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4 dh-proyecto mt-lg-5" data-categoria="corporativos">
+          <article class="card dh-card dh-revelar">
+            <div class="dh-foto dh-ratio-retrato position-relative">
+              <span class="dh-insignia">05</span>
+              <img src="img/portafolio-05-lanzamiento-forma.jpg" width="1200" height="1800" loading="lazy" alt="Instalación floral escultórica en paleta monocromática">
+            </div>
+            <div class="card-body">
+              <span class="dh-eyebrow">Eventos corporativos</span>
+              <h3>Lanzamiento Forma</h3>
+              <p>Volúmenes escultóricos y una paleta monocromática.</p>
+              <div class="d-flex gap-4 flex-wrap">
+                <a class="link-dh" href="proyecto.html?id=05">Ver el proyecto <span class="dh-flecha" aria-hidden="true">&rarr;</span></a>
+                <button type="button" class="link-dh border-0 bg-transparent dh-vista-rapida"
+                        data-bs-toggle="modal" data-bs-target="#modalProyecto"
+                        data-titulo="Lanzamiento Forma" data-categoria="Eventos corporativos" data-descripcion="Volúmenes escultóricos y una paleta monocromática."
+                        data-foto="img/portafolio-05-lanzamiento-forma.jpg" data-id="05">
+                  Vista rápida
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4 dh-proyecto" data-categoria="bares">
+          <article class="card dh-card dh-revelar">
+            <div class="dh-foto dh-ratio-retrato position-relative">
+              <span class="dh-insignia">06</span>
+              <img src="img/portafolio-06-bar-lento.jpg" width="1200" height="1800" loading="lazy" alt="Barra de bar ambientada con texturas naturales">
+            </div>
+            <div class="card-body">
+              <span class="dh-eyebrow">Ambientación de bares y cafeterías</span>
+              <h3>Bar Lento</h3>
+              <p>Texturas honestas para un espacio que invita a quedarse.</p>
+              <div class="d-flex gap-4 flex-wrap">
+                <a class="link-dh" href="proyecto.html?id=06">Ver el proyecto <span class="dh-flecha" aria-hidden="true">&rarr;</span></a>
+                <button type="button" class="link-dh border-0 bg-transparent dh-vista-rapida"
+                        data-bs-toggle="modal" data-bs-target="#modalProyecto"
+                        data-titulo="Bar Lento" data-categoria="Ambientación de bares y cafeterías" data-descripcion="Texturas honestas para un espacio que invita a quedarse."
+                        data-foto="img/portafolio-06-bar-lento.jpg" data-id="06">
+                  Vista rápida
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+    </div>
+
+    <p class="mt-5 mb-0" id="sinResultados" hidden>No hay proyectos en esta categoría todavía.</p>
+  </div>
+</section>
+
+<section class="dh-seccion dh-seccion--arena">
+  <div class="dh-contenedor text-center">
+    <span class="dh-eyebrow">Tu historia puede ser la siguiente</span>
+    <h2>Imaginemos juntos tu próximo <em class="dh-italica">momento.</em></h2>
+    <a class="btn-dh mt-4" href="solicitud.html">Solicitar una propuesta <span class="dh-flecha" aria-hidden="true">&rarr;</span></a>
+  </div>
+</section>
+
+<!-- Modal de vista rápida (Bootstrap) -->
+<div class="modal fade" id="modalProyecto" tabindex="-1" aria-labelledby="modalProyectoTitulo" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header border-0">
+        <span class="dh-eyebrow mb-0" id="modalProyectoCategoria">Categoría</span>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body pt-0">
+        <div class="dh-foto dh-ratio-paisaje mb-4">
+          <img id="modalProyectoFoto" src="img/portafolio-01-cena-entre-jardines.jpg" width="1200" height="750" alt="">
+        </div>
+        <h2 class="h3" id="modalProyectoTitulo">Proyecto</h2>
+        <p id="modalProyectoDescripcion" class="mb-4">Descripción del proyecto.</p>
+        <a class="btn-dh" id="modalProyectoLink" href="proyecto.html?id=01">Ver el proyecto completo <span class="dh-flecha" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="dh-footer">
+  <div class="dh-contenedor py-5">
+    <div class="row gy-4 align-items-start">
+      <div class="col-md-4">
+        <span class="dh-logo">Demin<span>House</span></span>
+      </div>
+      <div class="col-md-3">
+        <span class="dh-eyebrow">Escríbenos</span>
+        <a href="mailto:hola@deminhouse.mx">hola@deminhouse.mx</a>
+      </div>
+      <div class="col-md-3">
+        <span class="dh-eyebrow">Síguenos</span>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+      <div class="col-md-2">
+        <span class="dh-eyebrow">WhatsApp</span>
+        <a class="dh-whatsapp" href="https://wa.link/wv5t1o" target="_blank" rel="noopener">Escríbenos</a>
+      </div>
+    </div>
+    <p class="mt-5 mb-0" style="font-size:12px;">© 2025 Demin House</p>
+  </div>
+</footer>
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

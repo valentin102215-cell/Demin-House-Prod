@@ -1,0 +1,619 @@
+/* ==========================================================================
+   Demin House — estilos propios
+   Implementa docs/DESIGN.md. Va DESPUÉS de bootstrap.min.css.
+   Sin @import externos ni CDN: el sitio abre con doble clic (file://).
+   ========================================================================== */
+
+/* 1. FUENTES LOCALES ------------------------------------------------------ */
+@font-face {
+  font-family: "Italiana";
+  src: url("fonts/italiana-latin-400-normal.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("fonts/dm-sans-latin-300-normal.woff2") format("woff2");
+  font-weight: 300; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("fonts/dm-sans-latin-400-normal.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("fonts/dm-sans-latin-500-normal.woff2") format("woff2");
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+
+/* 2. TOKENS --------------------------------------------------------------- */
+:root {
+  /* primitivos */
+  --marfil: #FAF7F2;
+  --arena: #EEE7DE;
+  --arena-rosada: #EEE4DD;
+  --piedra: #A8A29E;
+  --taupe: #8B7561;
+  --tinta: #1C1917;
+  --humo: #655E58;
+  --linea: rgba(28, 25, 23, .10);
+
+  /* semánticos */
+  --bg: var(--marfil);
+  --bg-alt: var(--arena);
+  --bg-oscuro: var(--tinta);
+  --texto: var(--tinta);
+  --texto-suave: var(--humo);
+  --texto-inverso: var(--marfil);
+  --acento: var(--taupe);
+  --borde: var(--linea);
+
+  /* tipografía */
+  --fuente-display: "Italiana", Georgia, serif;
+  --fuente-texto: "DM Sans", system-ui, -apple-system, sans-serif;
+  --fs-display-xl: clamp(52px, 7.6vw, 110px);
+  --fs-display: clamp(44px, 6.1vw, 88px);
+  --fs-titulo: clamp(32px, 3.9vw, 56px);
+  --fs-subtitulo: clamp(22px, 2.2vw, 32px);
+  --fs-cuerpo: 15px;
+  --fs-nav: 12px;
+  --fs-boton: 11px;
+  --fs-eyebrow: 11px;
+  --lh-display: .94;
+  --lh-cuerpo: 1.8;
+  --ls-display: -.035em;
+  --ls-eyebrow: .2em;
+  --ls-nav: .04em;
+  --ls-boton: .12em;
+
+  /* espaciado */
+  --e-3xs: 4px; --e-2xs: 8px; --e-xs: 12px; --e-sm: 16px;
+  --e-md: 24px; --e-lg: 32px; --e-xl: 48px;
+  --e-2xl: 72px; --e-3xl: 110px; --e-4xl: 140px;
+  --header-alto: 92px;
+  --gutter: clamp(20px, 6vw, 115px);
+  --bloque-y: clamp(72px, 9vw, 140px);
+
+  /* forma y movimiento */
+  --radio: 0;
+  --borde-fino: 1px solid var(--borde);
+  --dur-rapida: 180ms;
+  --dur-media: 320ms;
+  --dur-lenta: 560ms;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* 3. BASE ----------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  background-color: var(--bg);
+  color: var(--texto);
+  font-family: var(--fuente-texto);
+  font-size: var(--fs-cuerpo);
+  font-weight: 300;
+  line-height: var(--lh-cuerpo);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .dh-display {
+  font-family: var(--fuente-display);
+  font-weight: 400;
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+  color: var(--texto);
+}
+
+h1 { font-size: var(--fs-display); }
+h2 { font-size: var(--fs-titulo); }
+h3 { font-size: var(--fs-subtitulo); letter-spacing: -.02em; }
+
+p { color: var(--texto-suave); margin-bottom: var(--e-md); }
+
+img { max-width: 100%; height: auto; }
+
+a { color: inherit; text-decoration: none; }
+
+::selection { background: var(--acento); color: var(--texto-inverso); }
+
+:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 3px;
+}
+
+/* 4. TIPOGRAFÍA DE MARCA -------------------------------------------------- */
+/* La firma: última palabra en itálica taupe con punto. */
+.dh-italica {
+  font-style: italic;
+  color: var(--acento);
+}
+
+.dh-eyebrow {
+  font-family: var(--fuente-texto);
+  font-size: var(--fs-eyebrow);
+  font-weight: 500;
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--texto);
+  line-height: 1.4;
+  margin-bottom: var(--e-md);
+  display: block;
+}
+
+.dh-display-xl { font-size: var(--fs-display-xl); }
+
+.dh-entrada {               /* párrafo de entrada, junto a los títulos grandes */
+  font-size: 16px;
+  max-width: 34ch;
+}
+
+/* 5. LAYOUT --------------------------------------------------------------- */
+.dh-contenedor {
+  width: 100%;
+  padding-inline: var(--gutter);
+  margin-inline: auto;
+}
+
+.dh-seccion { padding-block: var(--bloque-y); }
+.dh-seccion--arena { background-color: var(--bg-alt); }
+.dh-seccion--rosada { background-color: var(--arena-rosada); }
+
+.dh-oscuro {
+  background-color: var(--bg-oscuro);
+  color: var(--texto-inverso);
+}
+.dh-oscuro h1, .dh-oscuro h2, .dh-oscuro h3, .dh-oscuro .dh-eyebrow { color: var(--texto-inverso); }
+.dh-oscuro p { color: rgba(250, 247, 242, .72); }
+
+/* 6. HEADER --------------------------------------------------------------- */
+.dh-header {
+  background-color: var(--bg);
+  border-bottom: var(--borde-fino);
+  min-height: var(--header-alto);
+}
+
+.dh-logo {
+  font-family: var(--fuente-display);
+  font-size: 19px;
+  line-height: 1.05;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--texto);
+  display: inline-block;
+}
+.dh-logo span { display: block; font-size: 9px; letter-spacing: .42em; }
+
+.dh-nav-link {
+  font-size: var(--fs-nav);
+  font-weight: 400;
+  letter-spacing: var(--ls-nav);
+  color: var(--texto);
+  padding: var(--e-xs) var(--e-sm);
+  position: relative;
+  display: inline-block;
+  min-height: 44px;              /* área táctil */
+  line-height: 20px;
+}
+.dh-nav-link::after {
+  content: "";
+  position: absolute;
+  left: var(--e-sm); right: var(--e-sm); bottom: 10px;
+  height: 1px;
+  background: var(--texto);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-media) var(--ease);
+}
+.dh-nav-link:hover::after,
+.dh-nav-link.activo::after { transform: scaleX(1); }
+
+/* 7. BOTONES Y LINKS ------------------------------------------------------ */
+.btn-dh {
+  --_bg: var(--texto);
+  background-color: var(--_bg);
+  color: var(--texto-inverso);
+  font-family: var(--fuente-texto);
+  font-size: var(--fs-boton);
+  font-weight: 400;
+  letter-spacing: var(--ls-boton);
+  text-transform: uppercase;
+  border: 0;
+  border-radius: var(--radio);
+  padding: 14px 18px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-xs);
+  transition: background-color var(--dur-rapida) var(--ease);
+}
+.btn-dh:hover { --_bg: #2C2825; color: var(--texto-inverso); }
+.btn-dh .dh-flecha { transition: transform var(--dur-media) var(--ease); }
+.btn-dh:hover .dh-flecha { transform: translateX(3px); }
+.btn-dh--ancho { width: 100%; justify-content: center; }
+.btn-dh--claro { --_bg: var(--marfil); color: var(--tinta); }
+.btn-dh--claro:hover { --_bg: #FFFFFF; color: var(--tinta); }
+.btn-dh--linea {
+  --_bg: transparent;
+  color: var(--texto);
+  border: 1px solid var(--texto);
+}
+.btn-dh--linea:hover { --_bg: var(--texto); color: var(--texto-inverso); }
+
+.link-dh {
+  font-size: var(--fs-boton);
+  letter-spacing: var(--ls-boton);
+  text-transform: uppercase;
+  color: var(--texto);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2xs);
+  padding-block: var(--e-xs);
+  min-height: 44px;
+  position: relative;
+}
+.link-dh::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 10px;
+  height: 1px;
+  background: currentColor;
+  transform-origin: left;
+  transition: transform var(--dur-media) var(--ease);
+}
+.link-dh:hover .dh-flecha { transform: translateX(3px); }
+.dh-flecha { transition: transform var(--dur-media) var(--ease); }
+
+/* 8. FOTOS, INSIGNIAS Y CARDS --------------------------------------------- */
+.dh-foto {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--arena);   /* placeholder mientras carga */
+}
+.dh-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--dur-lenta) var(--ease);
+}
+.dh-card:hover .dh-foto img { transform: scale(1.03); }
+
+.dh-insignia {
+  position: absolute;
+  top: 0; left: 0;
+  background-color: var(--marfil);
+  color: var(--texto);
+  font-size: var(--fs-eyebrow);
+  letter-spacing: .1em;
+  padding: var(--e-xs) var(--e-sm);
+  z-index: 2;
+}
+
+.dh-card {
+  border: 0;
+  border-radius: var(--radio);
+  background: transparent;
+}
+.dh-card .card-body { padding: var(--e-md) 0 0; }
+
+/* proporciones de foto usadas en el sitio */
+.dh-ratio-vertical { aspect-ratio: 3 / 4; }
+.dh-ratio-retrato  { aspect-ratio: 4 / 5; }
+.dh-ratio-paisaje  { aspect-ratio: 16 / 10; }
+
+/* 9. FORMULARIOS — campos de línea fina ----------------------------------- */
+.dh-campo { margin-bottom: var(--e-lg); }
+
+.dh-label {
+  font-size: var(--fs-eyebrow);
+  font-weight: 500;
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--texto);
+  display: block;
+  margin-bottom: var(--e-2xs);
+}
+
+.dh-input,
+.dh-select,
+.dh-textarea {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: var(--e-xs) 0;
+  font-family: var(--fuente-texto);
+  font-size: var(--fs-cuerpo);
+  font-weight: 300;
+  color: var(--texto);
+  transition: border-color var(--dur-rapida) var(--ease);
+}
+.dh-input::placeholder, .dh-textarea::placeholder { color: var(--piedra); }
+.dh-input:hover, .dh-select:hover, .dh-textarea:hover { border-bottom-color: var(--piedra); }
+.dh-input:focus, .dh-select:focus, .dh-textarea:focus {
+  outline: 0;
+  border: 1px solid var(--texto);
+  padding-inline: var(--e-xs);
+}
+.dh-textarea { min-height: 96px; resize: vertical; }
+.dh-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%231C1917' fill='none' stroke-width='1'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 2px center;
+  padding-right: var(--e-md);
+}
+
+/* validación nativa de Bootstrap, repintada */
+.was-validated .dh-input:invalid,
+.was-validated .dh-select:invalid,
+.was-validated .dh-textarea:invalid { border-bottom-color: #9B2C2C; }
+.dh-error { color: #9B2C2C; font-size: 12px; display: none; }
+.was-validated :invalid ~ .dh-error { display: block; }
+
+/* indicador de pasos 01 —— 02 */
+.dh-pasos { display: flex; align-items: center; gap: var(--e-sm); }
+.dh-pasos span { font-size: var(--fs-eyebrow); letter-spacing: .1em; color: var(--piedra); }
+.dh-pasos span.activo { color: var(--texto); }
+.dh-pasos i { display: block; width: 56px; height: 1px; background: var(--borde); }
+
+/* 10. TABLA DE RESUMEN ---------------------------------------------------- */
+.dh-tabla { width: 100%; }
+.dh-tabla th, .dh-tabla td {
+  border: 0;
+  border-bottom: var(--borde-fino);
+  padding: var(--e-xs) 0;
+  background: transparent;
+}
+.dh-tabla th {
+  font-size: var(--fs-eyebrow);
+  font-weight: 500;
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--texto);
+  width: 42%;
+}
+.dh-tabla td { color: var(--texto-suave); text-align: right; }
+
+/* 11. BOOTSTRAP REPINTADO ------------------------------------------------- */
+.btn, .card, .modal-content, .form-control, .form-select,
+.offcanvas, .nav-link, .alert, .accordion-item, .accordion-button, .badge {
+  border-radius: var(--radio) !important;
+}
+.modal-content, .offcanvas { background-color: var(--bg); border: 0; }
+.modal-header, .modal-footer { border-color: var(--borde); }
+.btn:focus, .btn:active { box-shadow: none !important; }
+
+.alert { border: 0; border-left: 2px solid var(--acento); background-color: var(--bg-alt); color: var(--texto); }
+.alert-dh-exito { border-left-color: var(--texto); }
+
+.accordion-button { background-color: transparent; color: var(--texto); font-family: var(--fuente-texto); box-shadow: none; }
+.accordion-button:not(.collapsed) { background-color: transparent; color: var(--texto); box-shadow: none; }
+.accordion-item { background: transparent; border: 0; border-bottom: var(--borde-fino); }
+
+.nav-pills .nav-link, .dh-filtro {
+  background: transparent;
+  color: var(--texto-suave);
+  font-size: var(--fs-eyebrow);
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  padding: var(--e-xs) 0;
+  margin-right: var(--e-xl);
+  min-height: 44px;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  transition: color var(--dur-rapida) var(--ease), border-color var(--dur-rapida) var(--ease);
+}
+.nav-pills .nav-link.active, .dh-filtro.activo {
+  background: transparent;
+  color: var(--texto);
+  border-bottom-color: var(--texto);
+}
+
+/* 12. FOOTER -------------------------------------------------------------- */
+.dh-footer { background-color: var(--bg-oscuro); color: var(--texto-inverso); }
+.dh-footer a { color: var(--texto-inverso); }
+.dh-footer .dh-eyebrow { color: rgba(250, 247, 242, .55); margin-bottom: var(--e-2xs); }
+
+/* 13. ENTRADAS AL SCROLL -------------------------------------------------- */
+/* Mejora progresiva: sin JS (o si algo falla) el contenido se ve igual.
+   El JS marca <html class="js-revelar"> y solo entonces se oculta para animar. */
+.js-revelar .dh-revelar {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity var(--dur-lenta) var(--ease), transform var(--dur-lenta) var(--ease);
+}
+.js-revelar .dh-revelar.visible { opacity: 1; transform: none; }
+
+/* 14. MOVIMIENTO REDUCIDO ------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .dh-revelar { opacity: 1; transform: none; }
+}
+
+/* 15. RESPONSIVO ---------------------------------------------------------- */
+@media (max-width: 991.98px) {
+  :root { --header-alto: 72px; }
+  .dh-entrada { max-width: none; }
+}
+@media (max-width: 767.98px) {
+  :root { --fs-cuerpo: 15px; }
+  .dh-nav-link { font-size: 14px; padding-inline: 0; }
+  .nav-pills .nav-link, .dh-filtro { margin-right: var(--e-md); }
+}
+
+/* 16. AÑADIDOS DE NAVEGACIÓN --------------------------------------------- */
+.dh-nav-link--destacado { color: var(--acento); }
+.dh-nav-link--destacado::after { background: var(--acento); }
+
+.dh-hero { min-height: calc(100svh - var(--header-alto)); }
+.dh-hero .dh-foto { height: 100%; min-height: 420px; }
+
+.dh-caja-foto {              /* la caja arena sobre la foto del hero */
+  position: absolute;
+  left: 0; bottom: var(--e-xl);
+  background: var(--marfil);
+  padding: var(--e-md) var(--e-lg);
+  max-width: 300px;
+}
+.dh-caja-foto .dh-eyebrow { margin-bottom: var(--e-2xs); }
+.dh-caja-foto p { margin: 0; font-size: 14px; color: var(--texto); }
+
+@media (max-width: 991.98px) {
+  .dh-hero { min-height: 0; }
+  .dh-caja-foto { position: static; max-width: none; }
+}
+.dh-footer .dh-logo { color: var(--texto-inverso); }
+.dh-footer a:hover { color: var(--acento); }
+
+/* 17. PÁGINAS SIN HEADER (solicitud y confirmación) ----------------------- */
+.dh-header-simple { background-color: var(--bg); }
+.dh-body-arena { background-color: var(--bg-alt); }
+
+.dh-sello {
+  position: absolute;
+  right: var(--e-md); bottom: var(--e-md);
+  width: 56px; height: 56px;
+  border: 1px solid rgba(250, 247, 242, .6);
+  border-radius: 50%;
+  color: var(--texto-inverso);
+  font-family: var(--fuente-display);
+  font-size: 15px;
+  letter-spacing: .1em;
+  display: grid; place-items: center;
+}
+
+.dh-tarjeta-paso2 { background-color: var(--bg); }
+
+/* 18. COTIZADOR ----------------------------------------------------------- */
+.dh-escena-caja { position: sticky; top: calc(var(--header-alto) + var(--e-md)); }
+.dh-escena {
+  background-color: var(--bg-alt);
+  aspect-ratio: 13 / 9;
+  display: grid;
+  place-items: center;
+}
+.dh-escena svg { display: block; }
+
+.dh-lectura {
+  font-size: 14px;
+  color: var(--texto);
+  margin: var(--e-md) 0 0;
+  padding-top: var(--e-sm);
+  border-top: var(--borde-fino);
+  min-height: 2.6em;
+}
+
+/* botones de opción (btn-check + label) */
+.btn-check:checked + .btn-dh--linea {
+  background-color: var(--texto);
+  color: var(--texto-inverso);
+}
+.btn-check:focus-visible + .btn-dh--linea { outline: 2px solid var(--acento); outline-offset: 3px; }
+
+/* muestras de color */
+.dh-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2xs);
+  font-size: var(--fs-eyebrow);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 10px var(--e-xs);
+  min-height: 44px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: border-color var(--dur-rapida) var(--ease);
+}
+.dh-swatch::before {
+  content: "";
+  width: 18px; height: 18px;
+  background: var(--_c);
+  border: 1px solid var(--borde);
+  display: block;
+}
+.dh-swatch:hover { border-color: var(--borde); }
+.btn-check:checked + .dh-swatch { border-color: var(--texto); }
+.btn-check:focus-visible + .dh-swatch { outline: 2px solid var(--acento); outline-offset: 2px; }
+
+.dh-conteo {
+  font-family: var(--fuente-display);
+  font-size: 30px;
+  line-height: 1;
+  min-width: 2.4ch;
+  text-align: right;
+}
+
+.dh-rango {
+  font-family: var(--fuente-display);
+  font-size: clamp(30px, 3vw, 42px);
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  color: var(--texto);
+  margin-bottom: var(--e-md);
+}
+
+.form-range { accent-color: var(--texto); }
+.form-check-input:checked { background-color: var(--texto); border-color: var(--texto); }
+.form-check-input:focus { box-shadow: none; border-color: var(--piedra); }
+.form-check-label { font-size: 14px; }
+
+/* 19. CORREO DE CONFIRMACIÓN ---------------------------------------------- */
+.dh-correo { padding: 0 var(--gutter) var(--e-4xl); }
+.dh-correo-hoja {
+  background-color: var(--bg);
+  max-width: 640px;
+  margin-inline: auto;
+  padding: clamp(32px, 5vw, 72px);
+}
+.dh-correo-hoja .dh-eyebrow { margin-bottom: var(--e-sm); }
+.dh-correo-linea {
+  width: 48px;
+  margin: var(--e-xl) auto;
+  border: 0;
+  border-top: 1px solid var(--borde);
+  opacity: 1;
+}
+.dh-correo-pie {
+  font-size: 12px;
+  color: var(--piedra);
+  text-align: center;
+  padding-top: var(--e-md);
+  border-top: var(--borde-fino);
+  margin: 0;
+}
+
+.dh-check {
+  width: 52px; height: 52px;
+  border: 1px solid var(--borde);
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  color: var(--texto);
+}
+
+/* 20. DETALLES FINOS ------------------------------------------------------ */
+.breadcrumb-item + .breadcrumb-item::before { content: "·"; color: var(--piedra); }
+.dh-paso { animation: dh-entrar var(--dur-media) var(--ease); }
+@keyframes dh-entrar { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .dh-paso { animation: none; } }
+
+@media (max-width: 991.98px) {
+  .dh-escena-caja { position: static; }
+}
+
+/* 21. CORRECCIONES DE REVISIÓN -------------------------------------------- */
+.dh-oscuro .dh-logo { color: var(--texto-inverso); }
+
+/* el control de rango de Bootstrap viene azul; se repinta a la marca */
+.form-range::-webkit-slider-thumb { background-color: var(--texto); }
+.form-range::-moz-range-thumb { background-color: var(--texto); border: 0; }
+.form-range::-webkit-slider-thumb:active { background-color: var(--acento); }
+.form-range::-moz-range-thumb:active { background-color: var(--acento); }
+.form-range:focus::-webkit-slider-thumb { box-shadow: 0 0 0 3px rgba(139, 117, 97, .35); }

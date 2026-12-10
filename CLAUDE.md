@@ -24,6 +24,13 @@ Es un **proyecto escolar de 4 etapas** que se irá trabajando en este repo:
 | **Entregable 3 (etapa actual)** | **Maqueta funcional HTML/CSS/JS/Bootstrap** | **Por construir** → `docs/entregable-3-rubrica.md` |
 | Siguientes | Conexión a API / lógica real (detalles pendientes del profesor) | Pendiente |
 
+**Para qué sirve el sitio**, en palabras del cliente: `docs/brief-cliente.md` (10 dic 2026). De ahí
+sale el flujo: identificar necesidad → elegir servicio → formulario → **solicitud de cotización** →
+**seguimiento por WhatsApp** → contrato. El WhatsApp **no está en el prototipo**: se suma sin quitar
+nada, en confirmación, cotizador y footer (detalle en ese documento). Enlace: `https://wa.link/wv5t1o`.
+Los servicios ampliados (bodas, XV años, planes comerciales) y los **precios ficticios** del cotizador
+están en `docs/catalogo-y-precios.md`, anclados en investigación del mercado mexicano.
+
 Repo de trabajo: https://github.com/valentin102215-cell/Demin-House-Prod (dueño: Valentín Blas,
 cofundador de Bit3io). El repo `Demin-House` (sin -Prod) NO es este proyecto: solo guarda la cotización.
 Prototipo: https://www.figma.com/make/gr5IHrTgmOuKGLtwDzyndz/Dise%C3%B1o-web-Demin-House

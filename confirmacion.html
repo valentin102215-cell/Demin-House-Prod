@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solicitud enviada · Demin House</title>
+<meta name="description" content="Confirmación de tu solicitud de propuesta en Demin House.">
+<link rel="icon" href="img/logo.svg">
+<link rel="stylesheet" href="css/bootstrap.min.css">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="dh-body-arena">
+
+<!-- ============ VISTA 06 · CORREO DE CONFIRMACIÓN ============ -->
+<section id="vistaCorreo">
+  <header class="dh-contenedor py-4 d-flex justify-content-between align-items-center flex-wrap gap-3">
+    <a class="dh-logo" href="index.html">Demin<span>House</span></a>
+    <div class="d-flex align-items-center gap-4 flex-wrap">
+      <span class="dh-eyebrow mb-0">Vista previa del correo de confirmación</span>
+      <button type="button" class="link-dh border-0 bg-transparent" id="btnContinuarSitio">
+        Continuar al sitio <span class="dh-flecha" aria-hidden="true">&rarr;</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="dh-correo">
+    <div class="dh-correo-hoja">
+      <div class="text-center">
+        <span class="dh-logo d-inline-block mb-5">Demin<span>House</span></span>
+        <span class="dh-eyebrow">Solicitud recibida</span>
+        <h1 class="h2">Confirmación de <em class="dh-italica">solicitud.</em></h1>
+        <hr class="dh-correo-linea">
+      </div>
+
+      <p>Hola <span id="correoNombre">Demo</span>,</p>
+      <p>Hemos recibido correctamente tu solicitud para <span id="correoServicio">Diseño de eventos</span>.
+         Gracias por considerar a Demin House para dar forma a este momento.</p>
+      <p>Nuestro equipo revisará cada detalle y se pondrá en contacto contigo
+         <strong>en un plazo de 2 días hábiles</strong> para preparar una propuesta personalizada.</p>
+
+      <table class="dh-tabla my-5">
+        <caption class="visually-hidden">Datos de tu solicitud</caption>
+        <tbody>
+          <tr><th scope="row">Referencia</th><td id="correoReferencia">DH—2026—024</td></tr>
+          <tr><th scope="row">Servicio</th><td id="correoServicio2">Diseño de eventos</td></tr>
+        </tbody>
+      </table>
+
+      <p class="mb-1">Con cariño,</p>
+      <p class="mb-5">El equipo de Demin House</p>
+
+      <p class="dh-correo-pie">
+        Demin House · Ciudad de México<br>
+        hola@deminhouse.mx · @deminhouse
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VISTA 07 · SOLICITUD ENVIADA ============ -->
+<section id="vistaEnviada" hidden>
+  <div class="row g-0 align-items-stretch" style="min-height: 100svh;">
+    <div class="col-lg-6">
+      <div class="dh-foto h-100" style="min-height: 320px;">
+        <img src="img/inicio-hero.jpg" width="1600" height="2400" alt="Mesa montada con flores blancas y velas">
+      </div>
+    </div>
+    <div class="col-lg-6 d-flex align-items-center">
+      <div class="dh-contenedor py-5 text-center">
+        <span class="dh-check" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M5 12.5l4.5 4.5L19 7.5"/>
+          </svg>
+        </span>
+        <span class="dh-eyebrow mt-4">Todo listo</span>
+        <h1>Solicitud <em class="dh-italica">enviada.</em></h1>
+        <p class="mx-auto mt-4" style="max-width: 46ch;">
+          Gracias por confiar en Demin House. Hemos enviado una confirmación a
+          <strong id="enviadaCorreo">tu correo</strong>.
+        </p>
+        <p class="mx-auto" style="max-width: 46ch;">Nuestro equipo revisará tu solicitud y te contactará muy pronto.</p>
+
+        <div class="d-flex flex-column align-items-center gap-3 mt-4">
+          <a class="btn-dh" id="btnWhatsappConfirmacion" href="https://wa.link/wv5t1o" target="_blank" rel="noopener">
+            Continuar por WhatsApp <span class="dh-flecha" aria-hidden="true">&rarr;</span>
+          </a>
+          <div class="alert alert-dh-exito mb-0 text-start" id="avisoCopiado" hidden role="status">
+            Copiamos el resumen de tu solicitud: pégalo en el chat de WhatsApp.
+          </div>
+          <a class="link-dh" href="index.html">Volver al inicio</a>
+          <p class="mb-0" style="font-size:12px; color: var(--piedra);">
+            Referencia · <span id="enviadaReferencia">DH—2026—024</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

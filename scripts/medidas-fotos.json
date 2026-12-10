@@ -1,0 +1,112 @@
+{
+  "inicio-hero.jpg": {
+    "w": 1600,
+    "h": 2400,
+    "kb": 207
+  },
+  "inicio-servicio-01-eventos.jpg": {
+    "w": 1200,
+    "h": 1800,
+    "kb": 145
+  },
+  "inicio-servicio-02-comercial.jpg": {
+    "w": 1200,
+    "h": 1800,
+    "kb": 240
+  },
+  "inicio-servicio-03-vajilla.jpg": {
+    "w": 1200,
+    "h": 1800,
+    "kb": 176
+  },
+  "inicio-destacado.jpg": {
+    "w": 1600,
+    "h": 2399,
+    "kb": 295
+  },
+  "portafolio-01-cena-entre-jardines.jpg": {
+    "w": 1200,
+    "h": 1800,
+    "kb": 138
+  },
+  "portafolio-02-encuentro-nomada.jpg": {
+    "w": 1200,
+    "h": 800,
+    "kb": 119
+  },
+  "portafolio-03-casa-oliva.jpg": {
+    "w": 1200,
+    "h": 1800,
+    "kb": 240
+  },
+  "portafolio-04-celebracion-intima.jpg": {
+    "w": 1200,
+    "h": 1799,
+    "kb": 185
+  },
+  "portafolio-05-lanzamiento-forma.jpg": {
+    "w": 1200,
+    "h": 800,
+    "kb": 73
+  },
+  "portafolio-06-bar-lento.jpg": {
+    "w": 1200,
+    "h": 1800,
+    "kb": 184
+  },
+  "servicios-01-mesas.jpg": {
+    "w": 1200,
+    "h": 1800,
+    "kb": 145
+  },
+  "servicios-02-comercial.jpg": {
+    "w": 1200,
+    "h": 1800,
+    "kb": 240
+  },
+  "servicios-03-renta.jpg": {
+    "w": 1200,
+    "h": 1800,
+    "kb": 176
+  },
+  "vajilla-01-coleccion-arena.jpg": {
+    "w": 1200,
+    "h": 1800,
+    "kb": 176
+  },
+  "vajilla-02-jarra-forma.jpg": {
+    "w": 1200,
+    "h": 1800,
+    "kb": 120
+  },
+  "vajilla-03-cristal-humo.jpg": {
+    "w": 1200,
+    "h": 1800,
+    "kb": 145
+  },
+  "vajilla-04-lino-crudo.jpg": {
+    "w": 1200,
+    "h": 1800,
+    "kb": 138
+  },
+  "proyecto-galeria-01.jpg": {
+    "w": 1600,
+    "h": 2400,
+    "kb": 217
+  },
+  "proyecto-galeria-02.jpg": {
+    "w": 1200,
+    "h": 1799,
+    "kb": 185
+  },
+  "proyecto-galeria-03.jpg": {
+    "w": 1200,
+    "h": 1800,
+    "kb": 131
+  },
+  "solicitud-lateral.jpg": {
+    "w": 1600,
+    "h": 1067,
+    "kb": 115
+  }
+}

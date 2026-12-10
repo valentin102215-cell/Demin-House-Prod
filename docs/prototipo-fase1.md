@@ -145,3 +145,145 @@ una propuesta a tu medida." + foto con sello circular "DH". Derecha: indicador d
 "INFORMACIÓN INICIAL", "Solicitar una propuesta", "Todos los campos son obligatorios.", campos con
 línea inferior (sin caja), select, botón negro ancho "CONTINUAR →", "Al continuar, aceptas nuestro
 aviso de privacidad." Validación nativa activa. Pasos 2, correo y confirmación según el brief.
+
+---
+
+## 3. Datos exactos del render (leídos del prototipo el 10 dic 2026)
+
+Medidos con el navegador sobre el preview publicado de Figma Make, a 1440 px de ancho.
+Esto manda sobre las estimaciones "a ojo" de la sección 2.
+
+### Tipografía — confirmada
+- **Títulos: `Italiana`, peso 400** (no Cormorant ni Bodoni; queda cerrada la duda de la sección 2).
+  La palabra final en itálica usa la MISMA familia con `font-style: italic` sintética.
+- **Cuerpo, eyebrows, nav y botones: `DM Sans`**, pesos 300 / 400 / 500.
+- El preview carga además Open Sans, Plus Jakarta Sans y Quill Sans Display: son fuentes por defecto
+  de Figma Make, **no se usan**. No hace falta incluirlas.
+
+| Elemento | Familia | Tamaño | Peso | Interlineado | Tracking | Color |
+|---|---|---|---|---|---|---|
+| H1 hero (1440) | Italiana | 87.84 px | 400 | 82.57 px (0.94) | −3.07 px (−0.035em) | `#1C1917` |
+| Palabra en itálica | Italiana *italic* | = H1 | 400 | — | — | **`#8B7561`** |
+| Eyebrow | DM Sans | 9 px | 500 | — | 1.8 px (0.2em) | `#1C1917` + `uppercase` |
+| Párrafo | DM Sans | 15 px | 300 | 27 px (1.8) | — | `#655E58` |
+| Link del nav | DM Sans | 12 px | 400 | — | 0.48 px (0.04em) | `#1C1917` |
+| Botón primario | DM Sans | 11 px | 400 | — | 1.32 px (0.12em) | `#FAF7F2` sobre `#1C1917` |
+
+El H1 es fluido (87.84 px es el valor a 1440): usar `clamp()`.
+
+### Color y estructura — confirmados
+- Fondo general y header: **`#FAF7F2`**. Texto: `#1C1917`. Texto secundario: **`#655E58`**.
+- Acento único (itálicas, puntos decorativos): **`#8B7561`**.
+- Bloque arena de sección: **`#EEE7DE`**. Cierre oscuro: **`#1C1917`**.
+- Header: **92 px** de alto, borde inferior `1px solid rgba(28,25,23,.1)`.
+- Botón primario: **esquinas a 0 px** (rectángulo puro), padding ~14 px / 18 px.
+- Contenido a ~1238 px dentro de 1440 (sin `max-width`: son paddings laterales de ~86–115 px).
+- Secciones: padding vertical de ~70–140 px.
+
+### Correcciones al contenido
+- **Vajilla y mobiliario tiene exactamente 4 piezas**, no más: 01 Colección Arena · 02 Jarra Forma ·
+  03 Cristal Humo · 04 Lino Crudo. Cierra con "¿BUSCAS UNA PIEZA PARTICULAR? / Cuéntanos sobre tu
+  *proyecto.*" **y además** el bloque oscuro "Creemos algo *extraordinario.*".
+- Servicios · bloque 03, lista completa (en la sección 2 faltaba un punto):
+  Vajilla y cristalería · Cubiertos y textiles · Mesas y sillas · **Objetos decorativos**.
+- Las listas de Servicios usan una **raya (—)** como viñeta, no bullets.
+- La vista de Solicitar propuesta **no lleva el header del sitio**: solo el logotipo (que regresa al
+  inicio) y el botón "Continuar". Placeholders reales: "Escribe tu nombre", "+52 000 000 0000",
+  "tu@correo.com", "Selecciona una opción".
+
+### Fotos del prototipo (Unsplash) — IDs exactos
+Todas son de `images.unsplash.com`. Se pueden bajar con
+`https://images.unsplash.com/<id>?w=1600&q=80&fm=jpg`. Varias se repiten entre vistas.
+
+| Destino en `img/` | ID de Unsplash | Alt del prototipo |
+|---|---|---|
+| `inicio-hero.jpg` | `photo-1660511057210-f7fba78d2741` | Mesa editorial con flores blancas y velas |
+| `inicio-servicio-01-eventos.jpg` | `photo-1649615879405-fc46803d0963` | Diseño y montaje de mesas |
+| `inicio-servicio-02-comercial.jpg` | `photo-1674519731277-e88b275a4d59` | Ambientación comercial |
+| `inicio-servicio-03-vajilla.jpg` | `photo-1633856858940-42229cb53dd3` | Renta de vajilla y mobiliario |
+| `inicio-destacado.jpg` | `photo-1553705426-c702161740bb` | Montaje floral de una cena íntima |
+| `portafolio-01-cena-entre-jardines.jpg` | `photo-1649615644622-6d83f48e69c5` | Cena entre jardines |
+| `portafolio-02-encuentro-nomada.jpg` | `photo-1768508949823-26255327c264` | Encuentro Nómada |
+| `portafolio-03-casa-oliva.jpg` | `photo-1674519731277-e88b275a4d59` | Casa Oliva (repite servicio 02) |
+| `portafolio-04-celebracion-intima.jpg` | `photo-1553705426-c702161740bb` | Celebración íntima (repite destacado) |
+| `portafolio-05-lanzamiento-forma.jpg` | `photo-1632999013534-d857b592d531` | Lanzamiento Forma |
+| `portafolio-06-bar-lento.jpg` | `photo-1753442843855-0f27cea7f4f1` | Bar Lento |
+| `vajilla-01-coleccion-arena.jpg` | `photo-1633856858940-42229cb53dd3` | Colección Arena (repite servicio 03) |
+| `vajilla-02-jarra-forma.jpg` | `photo-1570426359438-e9d176f6de97` | Jarra Forma |
+| `vajilla-03-cristal-humo.jpg` | `photo-1649615879405-fc46803d0963` | Cristal Humo (repite servicio 01) |
+| `vajilla-04-lino-crudo.jpg` | `photo-1649615644622-6d83f48e69c5` | Lino Crudo (repite portafolio 01) |
+
+Son **10 archivos únicos**. Falta registrar la foto del panel oscuro de Solicitud.
+Si Sergio pasa fotos propias, estas quedan como respaldo.
+
+### Cómo volver a abrir el prototipo
+El archivo de Figma Make es de solo lectura (sin pestaña Code: hace falta asiento Full o Dev).
+El render vive en un iframe de `…-figmacachedpreview.figma.site` cuya URL lleva token: se llega
+abriendo el link de Figma Make en Chrome con la sesión de Sergio y saltando al `src` de ese iframe.
+
+### Pantallas 4 y 5 — detalle exacto (capturadas llenando el formulario)
+
+**Pantalla 4 · Información inicial.** Split: izquierda `#1C1917` a sangre con eyebrow
+"TU PRÓXIMO PROYECTO COMIENZA AQUÍ", título "Hablemos de lo que *imaginas.*", párrafo y foto con
+sello circular "DH"; derecha marfil con indicador `01 —— 02`, eyebrow "INFORMACIÓN INICIAL",
+título "Solicitar una propuesta", nota "Todos los campos son obligatorios.".
+Campos con **línea inferior** (sin caja); al enfocar, el campo sí muestra un recuadro.
+Placeholders: `Escribe tu nombre` · `+52 000 000 0000` · `tu@correo.com` · `Selecciona una opción`.
+El select es **nativo**, con las 3 opciones del brief. Botón negro ancho "CONTINUAR →" y la línea
+"Al continuar, aceptas nuestro aviso de privacidad.". **Esta vista no lleva el header del sitio**:
+solo el logotipo, que regresa al inicio.
+
+**Pantalla 5 · Detalles del proyecto.** Encabezado centrado (no split): eyebrow
+"PASO 02 · DETALLES DEL PROYECTO", título "Cuéntanos un poco *más.*" y bajada
+"Estos detalles nos ayudarán a preparar una propuesta alineada con tu visión.".
+Debajo, una tarjeta a dos columnas:
+- Izquierda arena `#EEE7DE`: eyebrow "TU INFORMACIÓN", título "Resumen de contacto", y los datos
+  capturados con etiqueta chica arriba (NOMBRE · TELÉFONO · CORREO · SERVICIO), separados por línea
+  fina. Al pie, link "← EDITAR INFORMACIÓN".
+- Derecha marfil: eyebrow con el servicio elegido (ej. "DISEÑO DE EVENTOS"), título
+  "Detalles de tu evento" y los campos: **FECHA DEL EVENTO** (input date) · **CANTIDAD DE INVITADOS**
+  (placeholder "Ej. 80") · **UBICACIÓN** (placeholder "Ciudad y lugar, si ya lo conoces") ·
+  **CONCEPTO O ESTILO DESEADO** (textarea) · **PRESUPUESTO ESTIMADO** (select).
+- Cierra con botón negro de ancho completo "ENVIAR SOLICITUD →".
+
+**Rangos de presupuesto del prototipo** (sirven de ancla para la estimación del cotizador):
+`$20,000 – $40,000 MXN` · `$40,000 – $80,000 MXN` · `$80,000 – $150,000 MXN` · `Más de $150,000 MXN`.
+
+**El prototipo no tiene backend**: cero llamadas `fetch`/XHR y ningún cliente tipo Supabase. Todo el
+flujo de pantallas es navegación en el cliente, así que "Enviar solicitud" solo cambia de vista.
+
+Foto del panel oscuro de Solicitud: `photo-1632999013534-d857b592d531` (la misma de Lanzamiento Forma),
+alt "Detalle floral de Demin House" → `img/solicitud-lateral.jpg`.
+
+### Pantallas 6 y 7 — detalle exacto (capturadas enviando el formulario de prueba)
+
+El formulario del paso 2 usa **validación nativa de HTML** (`required`): al enviar con un campo
+vacío, el navegador muestra su globo "Completa este campo" sobre el campo, que además se recuadra.
+Útil: es justo el comportamiento que pide la rúbrica para "validar un dato".
+
+**Pantalla 6 · Vista previa del correo.** Fondo arena a toda la página, con el logotipo arriba a la
+izquierda. Barra superior: eyebrow "VISTA PREVIA DEL CORREO DE CONFIRMACIÓN" y, a la derecha, el link
+"Continuar al sitio →". En el centro, una **hoja marfil angosta** (el correo) con:
+- Logotipo "DEMIN / HOUSE" centrado.
+- Eyebrow "SOLICITUD RECIBIDA" y título "Confirmación de *solicitud.*" (centrado).
+- Línea divisoria fina, y el cuerpo:
+  - "Hola <primer nombre>,"
+  - "Hemos recibido correctamente tu solicitud para <servicio>. Gracias por considerar a Demin House
+    para dar forma a este momento."
+  - "Nuestro equipo revisará cada detalle y se pondrá en contacto contigo en un plazo de 2 días
+    hábiles para preparar una propuesta personalizada."
+- Dos datos con etiqueta chica: **REFERENCIA** `DH—2026—024` (formato `DH—<año>—<nnn>`) y
+  **SERVICIO** con el elegido.
+- Despedida "Con cariño, / El equipo de Demin House".
+- Pie del correo: "DEMIN HOUSE · CIUDAD DE MÉXICO" y "hola@deminhouse.mx · @deminhouse".
+
+**Pantalla 7 · Solicitud enviada.** Ojo: **no es una tarjeta centrada arena** como decía el brief,
+sino un **split** — izquierda la foto del hero a sangre, derecha marfil con todo centrado:
+- Ícono de verificación (palomita dentro de un círculo de línea fina).
+- Eyebrow "TODO LISTO", título "Solicitud *enviada.*".
+- "Gracias por confiar en Demin House. Hemos enviado una confirmación a **<correo>**."
+- "Nuestro equipo revisará tu solicitud y te contactará muy pronto."
+- Botón "VOLVER AL INICIO" y, debajo, "REFERENCIA · DH—2026—024".
+
+El número de referencia y el nombre/correo se arrastran desde el formulario: en la maqueta salen de
+`sessionStorage` (con try/catch), como ya plantea `CONTEXTO-CODE.md` §8.
