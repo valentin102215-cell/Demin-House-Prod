@@ -69,7 +69,11 @@ de integrantes, entrega en la plataforma escolar, conexión a API/backend.
 Fuentes de verdad, en este orden:
 1. `docs/InstruccionesEntregable3.pdf` (rúbrica del profesor) — **BASE técnica, se cumple completa.**
 2. `docs/prototipo-fase1.md` — contenido, textos, orden de secciones y estilo del prototipo.
-3. Este documento — cómo construirlo y el enfoque de diseño.
+3. `docs/brief-cliente.md` — para qué sirve el sitio y el flujo del negocio, en palabras del cliente.
+   **Agrega el seguimiento por WhatsApp, que el prototipo no muestra** (ahí viene dónde entra).
+4. `docs/catalogo-y-precios.md` — servicios ampliados (bodas, XV años, planes comerciales) y los
+   **precios ficticios** del cotizador, anclados en investigación del mercado mexicano.
+5. Este documento — cómo construirlo y el enfoque de diseño.
 
 ---
 
@@ -159,7 +163,7 @@ Controles (Bootstrap) → efecto en la escena:
 
 | Control | Componente Bootstrap | Opciones de ejemplo | Qué cambia en la mesa |
 |---|---|---|---|
-| Tipo de evento / espacio | `btn-group` + `btn-check` | Mesa de evento social · Cena corporativa · Restaurante · Bar/cafetería | Forma de la mesa (imperial larga, redonda, mesa de bistró, barra) |
+| Tipo de evento / espacio | `btn-group` + `btn-check` | **Boda · XV años · Cena corporativa · Celebración íntima** · Restaurante · Bar/cafetería | Forma de la mesa (imperial larga, redonda, bistró, barra) + backdrop en XV años |
 | Tipo de arreglo | `btn-check` (cards seleccionables) | Centro bajo · Alto con candelabro · Camino floral · Instalación colgante | Geometría del arreglo: bajo y ancho, alto sobre candelabro de plata, camino continuo sobre la mesa, flores colgando de una estructura |
 | Flor principal | `form-select` o cards | Rosa garden · Peonía · Lisianthus · Gypsophila · Flor silvestre · Seca/pampas | Forma de cada flor (pétalos por capas, pompones, nubes de gypsophila, espigas secas) |
 | Paleta de color | swatches `btn-check` | Marfil · Rubor · Terracota · Verde salvia · Monocromo blanco | Color de flores y textiles (el acento único de la escena) |
@@ -169,7 +173,8 @@ Controles (Bootstrap) → efecto en la escena:
 | Invitados | `form-range` (2–120) + número | — | Cantidad de cubiertos; si pasa de lo que cabe, aparecen más mesas (cámara se aleja suave) |
 
 - **Lectura en vivo** (lo de anatomy): línea editorial bajo la escena + tabla Bootstrap de resumen.
-- **Estimación de ejemplo:** rango calculado en JS con precios de ejemplo (ej. base por mesa, costo por
+- **Estimación de ejemplo** — catálogo, multiplicadores y fórmula completa en
+  `docs/catalogo-y-precios.md`: rango calculado en JS con precios de ejemplo (ej. base por mesa, costo por
   invitado según arreglo, multiplicador por flor de temporada), siempre etiquetado
   **"Estimación de ejemplo · la propuesta final la prepara el equipo de Demin House"**. Los datos de
   ejemplo viven en un objeto `DH.catalogo` en `js/app.js` con una función `obtenerCatalogo()` que hoy

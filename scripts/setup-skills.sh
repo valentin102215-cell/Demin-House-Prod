@@ -38,7 +38,9 @@ rm -rf "$DEST/anatomy"
 cp -r "$SRC/anatomy" "$DEST/anatomy" && rm -rf "$DEST/anatomy/.git"
 
 # 2. Emil Kowalski: cada subcarpeta de skills/ es una skill
-for d in "$SRC/emil/skills/"*/; do cp -r "$d" "$DEST/"; done
+# Ojo: sin slash final. En el cp de macOS/BSD, "dir/" copia el CONTENIDO, no la carpeta,
+# y las skills terminaban desparramadas como SKILL.md suelto en ~/.claude/skills.
+for d in "$SRC/emil/skills/"*/; do cp -R "${d%/}" "$DEST/"; done
 cp "$SRC/emil/ui-cheatsheet.md" "$SRC/emil/performance-cheatsheet.md" "$DEST/emil-design-eng/" 2>/dev/null || true
 
 # 3. UI/UX Pro Max: las skills viven en .claude/skills/
