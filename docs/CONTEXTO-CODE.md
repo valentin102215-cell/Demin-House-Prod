@@ -322,7 +322,10 @@ La liga de GitHub Pages y el ZIP (`dist/`). El documento de evidencia no es nues
     Bootstrap 5.3.9 y las fuentes, locales. Verificado con Chrome por `file://`: 0 errores de consola,
     0 desbordes en 1440/768/390, 0 enlaces rotos, flujo completo (cotizador → solicitud → confirmación)
     y ZIP descomprimido abriendo con doble clic.
-  - Pendiente de Sergio: activar **GitHub Pages** (Settings → Pages → `main` / root) y, si quiere,
-    pasar fotos propias para reemplazar las de `media/`.
+  - **Publicado**: PR #1 fusionado a `main` y GitHub Pages activo en
+    **https://valentin102215-cell.github.io/Demin-House-Prod/** — revisado en vivo: las 8 páginas,
+    las 22 fotos, las fuentes, Bootstrap y `app.js` responden 200, sin errores de consola, y el
+    cotizador recalcula bien sobre el sitio publicado.
+  - Pendiente de Sergio, si quiere: pasar fotos propias para reemplazar las de `media/`.
   - Siguiente: **Fase B · el cotizador con la escena isométrica de anatomy** (hoy lleva una
     ilustración provisional que ya reacciona a todos los controles).
