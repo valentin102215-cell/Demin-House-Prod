@@ -3,6 +3,10 @@
 Contexto completo para cualquier sesión de Claude Code que abra este repo. Léelo entero antes de
 tocar código. Escrito el 10 dic 2026 al pasar el trabajo desde una sesión de chat de Claude.
 
+> **PRIMERO lee completo `docs/CONTEXTO-CODE.md`**: es el documento maestro (cómo funcionan las
+> sesiones, plan por fases, mapa del sitio de 8 páginas, cotizador dinámico, imágenes, verificación).
+> Este archivo es el resumen.
+
 Responde siempre en **español**. El usuario es **Sergio Espinosa Terán** (IPN ESCA, Lic. en Negocios
 Digitales; cofundador de Bit3io). Es directo: quiere resultados que se vean de nivel, no plantillas.
 
@@ -76,7 +80,12 @@ otro enfoque, donde la ilustración **es la interfaz**, no una figura aparte. Lo
   (la ficha activa), **un solo acento** (cempasúchil sobre noche violeta), cero flechas/etiquetas flotantes.
 - Lo demás sobrio: tipografía editorial, secciones numeradas 01/02/03, partículas discretas, tarjetas limpias.
 
-**Traducción a Demin House** (propuesta, confirmar con Sergio antes de construir):
+**Regla de Sergio:** SÍ usa lo que anatomy trae por defecto (kit, sombreado, orden de pintado, motion,
+tour, lectura en vivo, checks), pero ADÁPTALO para que la ilustración reaccione a lo que el usuario
+elige. Su ejemplo: un **cotizador dinámico** donde según el tipo de flor, colores, arreglos, vajilla e
+invitados la mesa isométrica se va transformando. Es la escena principal (`docs/CONTEXTO-CODE.md` §5.1).
+
+**Traducción a Demin House** (detalle completo en `docs/CONTEXTO-CODE.md` §4–5):
 - Tema **claro** de anatomy (`data-theme="light"`, `--light` en los builds) con la paleta de la marca:
   marfil/arena/piedra, acento único taupe. Nada de navy/neón de las láminas por defecto.
 - Escenas isométricas que viven dentro de las vistas Bootstrap y responden a sus componentes:
@@ -124,8 +133,9 @@ con la rúbrica, gana la rúbrica.
 ## 5. Reglas de construcción del entregable
 
 - Estructura exacta: `index.html`, `css/styles.css`, `js/app.js`, `img/`, más un HTML por vista
-  (propuesta: `index.html`, `portafolio.html`, `servicios.html`, `vajilla.html`, `solicitud.html`
-  con pasos 4–5, `confirmacion.html` con vista de correo (6) y "Solicitud enviada" (7)).
+  (plan: `index.html`, `portafolio.html`, `proyecto.html`, `servicios.html`, `vajilla.html`,
+  `cotizador.html` ⭐, `solicitud.html` con pasos 4–5, `confirmacion.html` con correo (6) y
+  "Solicitud enviada" (7)). Detalle en `docs/CONTEXTO-CODE.md`.
 - **Bootstrap 5.3 incluido localmente** (en `css/` y `js/`, no CDN) para que abra sin internet. Usar
   sus componentes de verdad (navbar con offcanvas en móvil, cards, formularios con validación, alerts,
   modal, accordion/tabs para filtros, tabla donde tenga sentido) y estilo propio encima.
