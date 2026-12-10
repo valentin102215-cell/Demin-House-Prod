@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solicitar una propuesta · Demin House</title>
+<meta name="description" content="Comparte tus datos y los detalles de tu evento para que el equipo de Demin House prepare una propuesta a tu medida.">
+<link rel="icon" href="img/logo.svg">
+<link rel="stylesheet" href="css/bootstrap.min.css">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<main>
+<!-- ============ PASO 01 ============ -->
+<section id="paso1" class="dh-paso">
+  <div class="row g-0 align-items-stretch" style="min-height: 100svh;">
+    <div class="col-lg-5 dh-oscuro">
+      <div class="dh-contenedor py-4 py-lg-5">
+        <a class="dh-logo d-inline-block mb-5" href="index.html">Demin<span>House</span></a>
+        <span class="dh-eyebrow">Tu próximo proyecto comienza aquí</span>
+        <h1>Hablemos de lo que <em class="dh-italica">imaginas.</em></h1>
+        <p class="mt-4">Comparte con nosotros algunos datos iniciales. Nuestro equipo te contactará para comenzar a diseñar una propuesta a tu medida.</p>
+        <div class="dh-foto dh-ratio-paisaje position-relative mt-4">
+          <img src="img/solicitud-lateral.jpg" width="1600" height="1067" alt="Arreglo floral en tonos rubor con copas doradas">
+          <span class="dh-sello" aria-hidden="true">DH</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-7 d-flex align-items-center">
+      <div class="dh-contenedor py-5 w-100">
+        <div class="dh-pasos mb-5">
+          <span class="activo">01</span><i></i><span>02</span>
+        </div>
+        <span class="dh-eyebrow">Información inicial</span>
+        <h2>Solicitar una propuesta</h2>
+        <p class="mb-5">Todos los campos son obligatorios.</p>
+
+        <form id="formPaso1" novalidate>
+          <div class="dh-campo">
+            <label class="dh-label" for="nombre">Nombre completo</label>
+            <input type="text" class="dh-input" id="nombre" name="nombre" placeholder="Escribe tu nombre" required>
+            <span class="dh-error">Escribe tu nombre para poder dirigirnos a ti.</span>
+          </div>
+          <div class="row">
+            <div class="col-md-6">
+              <div class="dh-campo">
+                <label class="dh-label" for="telefono">Número telefónico</label>
+                <input type="tel" class="dh-input" id="telefono" name="telefono" placeholder="+52 000 000 0000"
+                       pattern="[0-9+()\s-]{10,20}" required>
+                <span class="dh-error">Necesitamos un teléfono de 10 dígitos para darte seguimiento por WhatsApp.</span>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="dh-campo">
+                <label class="dh-label" for="correo">Correo electrónico</label>
+                <input type="email" class="dh-input" id="correo" name="correo" placeholder="tu@correo.com" required>
+                <span class="dh-error">Revisa el correo: ahí te enviamos la confirmación.</span>
+              </div>
+            </div>
+          </div>
+          <div class="dh-campo">
+            <label class="dh-label" for="servicio">Tipo de servicio</label>
+            <select class="dh-select" id="servicio" name="servicio" required>
+              <option value="" selected disabled>Selecciona una opción</option>
+              <option value="eventos">Diseño de eventos</option>
+              <option value="comercial">Ambientación comercial</option>
+              <option value="renta">Renta de vajilla y mobiliario</option>
+            </select>
+            <span class="dh-error">Elige el servicio que te interesa.</span>
+          </div>
+
+          <button type="submit" class="btn-dh btn-dh--ancho mt-4">
+            Continuar <span class="dh-flecha" aria-hidden="true">&rarr;</span>
+          </button>
+          <p class="mt-3 mb-0" style="font-size:12px; color: var(--piedra);">Al continuar, aceptas nuestro aviso de privacidad.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PASO 02 ============ -->
+<section id="paso2" class="dh-paso" hidden>
+  <div class="dh-contenedor py-4">
+    <a class="dh-logo" href="index.html">Demin<span>House</span></a>
+  </div>
+  <div class="dh-contenedor pb-5">
+    <div class="text-center mb-5 mt-4">
+      <span class="dh-eyebrow">Paso 02 · Detalles del proyecto</span>
+      <h1>Cuéntanos un poco <em class="dh-italica">más.</em></h1>
+      <p class="mx-auto" style="max-width: 52ch;">Estos detalles nos ayudarán a preparar una propuesta alineada con tu visión.</p>
+    </div>
+
+    <div class="row g-0 dh-tarjeta-paso2">
+      <div class="col-lg-4 dh-seccion--arena p-4 p-lg-5">
+        <span class="dh-eyebrow">Tu información</span>
+        <h2 class="h3 mb-4">Resumen de contacto</h2>
+        <table class="dh-tabla">
+          <caption class="visually-hidden">Datos que capturaste en el paso anterior</caption>
+          <tbody>
+            <tr><th scope="row">Nombre</th><td id="resNombre">&mdash;</td></tr>
+            <tr><th scope="row">Teléfono</th><td id="resTelefono">&mdash;</td></tr>
+            <tr><th scope="row">Correo</th><td id="resCorreo">&mdash;</td></tr>
+            <tr><th scope="row">Servicio</th><td id="resServicio">&mdash;</td></tr>
+          </tbody>
+        </table>
+        <button type="button" class="link-dh mt-4 border-0 bg-transparent" id="btnEditar">
+          <span class="dh-flecha" aria-hidden="true">&larr;</span> Editar información
+        </button>
+
+        <div id="resumenMesa" hidden>
+          <hr class="my-4" style="border-color: var(--borde);">
+          <span class="dh-eyebrow">Tu mesa diseñada</span>
+          <p class="mb-0" id="resMesaTexto" style="font-size:14px;"></p>
+        </div>
+      </div>
+
+      <div class="col-lg-8 p-4 p-lg-5">
+        <span class="dh-eyebrow" id="servicioElegido">Diseño de eventos</span>
+        <h2 class="mb-5">Detalles de tu evento</h2>
+
+        <form id="formPaso2" novalidate>
+          <div class="row">
+            <div class="col-md-6">
+              <div class="dh-campo">
+                <label class="dh-label" for="fecha">Fecha del evento</label>
+                <input type="date" class="dh-input" id="fecha" name="fecha" required>
+                <span class="dh-error">Indica la fecha, aunque sea aproximada.</span>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="dh-campo">
+                <label class="dh-label" for="invitados">Cantidad de invitados</label>
+                <input type="number" class="dh-input" id="invitados" name="invitados" min="1" max="500" placeholder="Ej. 80" required>
+                <span class="dh-error">Escribe un número de invitados entre 1 y 500.</span>
+              </div>
+            </div>
+          </div>
+          <div class="dh-campo">
+            <label class="dh-label" for="ubicacion">Ubicación</label>
+            <input type="text" class="dh-input" id="ubicacion" name="ubicacion" placeholder="Ciudad y lugar, si ya lo conoces" required>
+            <span class="dh-error">Dinos al menos la ciudad.</span>
+          </div>
+          <div class="dh-campo">
+            <label class="dh-label" for="concepto">Concepto o estilo deseado</label>
+            <textarea class="dh-textarea" id="concepto" name="concepto" rows="3" required
+                      placeholder="Cuéntanos qué imaginas: colores, flores, ambiente."></textarea>
+            <span class="dh-error">Cuéntanos aunque sea en una línea qué imaginas.</span>
+          </div>
+          <div class="dh-campo">
+            <label class="dh-label" for="presupuesto">Presupuesto estimado</label>
+            <select class="dh-select" id="presupuesto" name="presupuesto" required>
+              <option value="" selected disabled>Selecciona un rango</option>
+              <option>$20,000 – $40,000 MXN</option>
+              <option>$40,000 – $80,000 MXN</option>
+              <option>$80,000 – $150,000 MXN</option>
+              <option>Más de $150,000 MXN</option>
+            </select>
+            <span class="dh-error">Elige un rango para orientar la propuesta.</span>
+          </div>
+
+          <div class="alert" role="alert" id="alertaError" hidden>
+            Revisa los campos marcados: falta información para preparar tu propuesta.
+          </div>
+
+          <button type="submit" class="btn-dh btn-dh--ancho mt-3">
+            Enviar solicitud <span class="dh-flecha" aria-hidden="true">&rarr;</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
