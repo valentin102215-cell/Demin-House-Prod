@@ -351,3 +351,43 @@ La liga de GitHub Pages y el ZIP (`dist/`). El documento de evidencia no es nues
     cuando lleva arreglo para que no aplaste los platos, el camino mezcla **tres especies** y la
     cámara se aleja según el arreglo (el camino se aprecia de lejos).
   - Siguiente: nada pendiente del lado técnico.
+- 2026-12-12 · Sesión de Code (rama `etapa-4-api`): **Entregable 4 — conexión a API**. Solo la parte
+  técnica; la documentación de evidencias y el anexo de uso de IA no entran en el alcance de Bit3io.
+  - **APIs elegidas por el cliente**: clima (Open-Meteo) y tipo de cambio del dólar (open.er-api.com).
+    Las dos gratuitas, sin llave y sin registro. Rúbrica en `docs/InstruccionesEntregable4.pdf`;
+    el documento que se le mandó al cliente está en `docs/propuesta-api-entregable4.md`.
+  - **Condición que mandaba sobre todo**: el E3 exige abrir con doble clic (`file://`) y el E4
+    exige `fetch`. Probado: las dos APIs responden desde origen `null` y **también desde el ZIP
+    descomprimido**. Esa prueba hay que repetirla si alguna vez se cambia de servicio.
+  - **`DH.api` (js/app.js §3)** es el único lugar del sitio donde se llama a `fetch`. Ahí viven el
+    tiempo de espera (8 s con `AbortController`), el `try/catch`, la revisión de la respuesta y la
+    caché (memoria + `sessionStorage`, con vida por tipo de dato). Distingue siete fallos y cada
+    uno tiene su texto en español: sin conexión, tiempo agotado, error del servidor, respuesta
+    ilegible, lugar no encontrado, fecha pasada y tipo de cambio no disponible.
+  - **`DH.api.lugar()`** convierte texto libre en coordenadas. Prueba varias formas del texto (de
+    la más completa a la más simple), tiene diccionario de sinónimos (CDMX, GDL, MTY…) y **ordena
+    por población**: el servicio devuelve antes un Querétaro de 2.203 habitantes en Chiapas que la
+    ciudad. Querétaro necesita su propia entrada: el servicio solo la conoce como
+    *Santiago de Querétaro*.
+  - **`DH.api.clima()`** da pronóstico real hasta 16 días y, más allá, la tendencia de esa fecha el
+    año anterior (ventana de ±3 días), etiquetada como tendencia y mostrada como «N de M días con
+    lluvia», nunca como un porcentaje que se leería como certeza.
+  - **`DH.api.consejoClima()`** traduce la lectura a recomendaciones de montaje (carpa, flor
+    resistente, velas con bombilla). Eso es lo que hace útil el dato.
+  - **Tipo de cambio**: el catálogo marca qué parte de cada flor es importada (`importada: 0–1`) y
+    con qué dólar se fijaron los precios (`cambioBase: 19.50`). Solo esa parte se mueve. Si el
+    servicio falla, el cotizador sigue cotizando con el valor del catálogo y lo dice en pantalla.
+  - **Dónde se ve**: clima en `solicitud.html` (paso 2, con los campos que ya existían) y en
+    `cotizador.html` (fecha y lugar nuevos, opcionales, fuera del formulario de la mesa porque no
+    cambian el precio ni la escena). Dólar en el cotizador. Las dos lecturas viajan en el mensaje
+    de WhatsApp.
+  - **Defectos encontrados al probar y corregidos**: carrera entre consultas (una respuesta vieja
+    podía llegar después de la nueva y pintar un dato que no correspondía; ahora cada consulta se
+    queda con un turno); el `pattern` del teléfono tenía paréntesis sin escapar y reventaba en
+    consola con la bandera `v` de Chrome; el botón de reintentar medía 44 px justos y ahora son 48.
+  - **Pruebas nuevas** (control interno, fuera del ZIP): `scripts/prueba-api.mjs` (27),
+    `scripts/prueba-errores.mjs` (30, forzando cada fallo de verdad: red cortada, 500, texto que no
+    es JSON, petición colgada) y `scripts/prueba-responsivo-api.mjs` (56, en 390/576/768/1200/1440).
+    Las de la etapa anterior siguen pasando; `prueba-flujo.mjs` tenía una fecha escrita a mano que
+    ya caducó y ahora es relativa.
+  - Siguiente: nada pendiente del lado técnico.
