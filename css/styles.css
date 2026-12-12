@@ -663,3 +663,142 @@ a { color: inherit; text-decoration: none; }
   border-top: 2px solid var(--texto);
 }
 .dh-contacto-card p { margin-bottom: auto; padding-bottom: var(--e-md); }
+
+/* 25. CLIMA Y TIPO DE CAMBIO (datos en vivo del Entregable 4) -------------- */
+/* Bloques que se llenan con la respuesta de los servicios externos. Nacen
+   ocultos y solo aparecen cuando hay algo que decir: un dato, un aviso de
+   error o la invitación a reintentar. */
+
+.dh-cuando {
+  margin-top: var(--e-xl);
+  padding-top: var(--e-md);
+  border-top: var(--borde-fino);
+}
+.dh-cuando__opcional { color: var(--piedra); letter-spacing: var(--ls-eyebrow); }
+.dh-cuando__ayuda {
+  font-size: 13px;
+  color: var(--texto-suave);
+  margin: var(--e-2xs) 0 var(--e-sm);
+  max-width: 46ch;
+}
+
+.dh-clima {
+  margin: var(--e-md) 0 0;
+  padding: var(--e-md);
+  background: var(--arena);
+  border: var(--borde-fino);
+}
+.dh-seccion--arena .dh-clima { background: var(--marfil); }
+
+.dh-clima__cabeza {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2xs);
+  margin-bottom: var(--e-2xs);
+}
+.dh-clima__cabeza .spinner-border {
+  width: 12px;
+  height: 12px;
+  border-width: 1.5px;
+  color: var(--acento);
+}
+
+.dh-clima__lugar {
+  font-family: var(--fuente-display);
+  font-size: var(--fs-subtitulo);
+  line-height: 1.15;
+  margin: 0 0 var(--e-sm);
+  color: var(--texto);
+}
+
+/* Los tres números, en fila en pantalla ancha y apilados en celular. */
+.dh-clima__datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-md);
+  margin: 0 0 var(--e-sm);
+}
+.dh-clima__datos div { min-width: 86px; }
+.dh-clima__datos dt {
+  font-size: var(--fs-eyebrow);
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--piedra);
+  font-weight: 400;
+  margin-bottom: var(--e-3xs);
+}
+.dh-clima__datos dd {
+  margin: 0;
+  font-size: 20px;
+  color: var(--texto);
+}
+
+/* Las recomendaciones de montaje, con raya en vez de bolita, como el resto
+   de las listas del sitio. */
+.dh-clima__consejos {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--e-sm);
+  border-top: var(--borde-fino);
+}
+.dh-clima__consejos li {
+  position: relative;
+  padding: var(--e-xs) 0 var(--e-xs) var(--e-md);
+  border-bottom: var(--borde-fino);
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--texto-suave);
+}
+.dh-clima__consejos li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--acento);
+}
+
+.dh-clima__fuente {
+  font-size: 11px;
+  color: var(--piedra);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Aviso de error: visible de verdad, no un mensaje en la consola. */
+.dh-clima__aviso,
+.dh-aviso-dato {
+  --bs-alert-border-radius: 0;
+  background: var(--marfil);
+  border: 1px solid var(--acento);
+  border-left-width: 3px;
+  color: var(--texto);
+  font-size: 13px;
+  line-height: 1.6;
+  padding: var(--e-xs) var(--e-sm);
+  margin: 0;
+}
+.dh-seccion--arena .dh-clima__aviso { background: var(--arena); }
+
+.dh-clima__reintentar {
+  margin-top: var(--e-xs);
+  background: none;
+  border: 0;
+  padding-inline: 0;
+  /* 48 y no 44: el mínimo para un dedo es 44 y quedarse justo en el límite
+     deja el área de toque a merced de un píxel de redondeo. */
+  min-height: 48px;
+}
+
+.dh-nota-cambio {
+  font-size: 11px;
+  letter-spacing: .02em;
+  color: var(--piedra);
+  margin: calc(var(--e-2xs) * -1) 0 var(--e-sm);
+  line-height: 1.6;
+}
+.dh-nota-cambio strong { color: var(--texto-suave); font-weight: 500; }
+
+@media (max-width: 575.98px) {
+  .dh-clima { padding: var(--e-sm); }
+  .dh-clima__datos { gap: var(--e-sm); }
+  .dh-clima__datos dd { font-size: 18px; }
+}

@@ -196,6 +196,26 @@
             <label class="form-check-label" for="temporadaAlta">Mi evento cae en temporada alta (diciembre, octubre o fin de quincena)</label>
           </div>
         </form>
+
+        <!-- Fecha y lugar del evento. Van fuera del formulario de la mesa
+             porque no cambian el precio ni la escena: solo alimentan la
+             consulta del clima. -->
+        <div class="dh-cuando">
+          <span class="dh-eyebrow">Fecha y lugar <span class="dh-cuando__opcional">&middot; opcional</span></span>
+          <p class="dh-cuando__ayuda">
+            Si ya los tienes, consultamos el clima de ese día y te decimos qué montaje conviene.
+          </p>
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <label class="dh-label" for="fechaEvento">Fecha</label>
+              <input type="date" class="dh-input" id="fechaEvento">
+            </div>
+            <div class="col-sm-6">
+              <label class="dh-label" for="lugarEvento">Ciudad o lugar</label>
+              <input type="text" class="dh-input" id="lugarEvento" placeholder="Ej. Coyoac&aacute;n, Ciudad de M&eacute;xico">
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -212,10 +232,38 @@
           <caption class="visually-hidden">Resumen de la propuesta que armaste</caption>
           <tbody id="tablaResumen"></tbody>
         </table>
+
+        <!-- Clima del día del evento. Lo llena la consulta a Open-Meteo
+             (ver DH.api.clima en js/app.js). Si el servicio falla, se
+             muestra el aviso y todo lo demás sigue funcionando igual. -->
+        <div class="dh-clima" id="bloqueClima" hidden>
+          <div class="dh-clima__cabeza">
+            <span class="dh-eyebrow" id="climaEtiqueta">Clima del día del evento</span>
+            <span class="spinner-border spinner-border-sm" id="climaGirador" role="status" aria-hidden="true" hidden></span>
+          </div>
+          <div aria-live="polite">
+            <p class="dh-clima__lugar" id="climaLugar"></p>
+            <dl class="dh-clima__datos" id="climaDatos" hidden>
+              <div><dt id="climaLluviaEtiqueta">Lluvia</dt><dd id="climaLluvia">&mdash;</dd></div>
+              <div><dt>Temperatura</dt><dd id="climaTemp">&mdash;</dd></div>
+              <div><dt>Viento</dt><dd id="climaViento">&mdash;</dd></div>
+            </dl>
+            <ul class="dh-clima__consejos" id="climaConsejos" hidden></ul>
+            <p class="dh-clima__fuente" id="climaFuente" hidden></p>
+            <div class="alert alert-warning dh-clima__aviso" role="alert" id="climaError" hidden></div>
+            <button type="button" class="link-dh dh-clima__reintentar" id="climaReintentar" hidden>
+              Volver a intentar <span class="dh-flecha" aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+        </div>
+
       </div>
       <div class="col-lg-4 offset-lg-1 dh-revelar">
         <span class="dh-eyebrow" id="etiquetaEstimacion">Estimación</span>
         <p class="dh-rango" id="rangoEstimado">$40,000 &ndash; $52,000 MXN</p>
+        <!-- Nota del tipo de cambio. La llena DH.api.tipoCambio: dice con
+             qué dólar se calculó la parte de flor importada. -->
+        <p class="dh-nota-cambio" id="notaCambio" hidden aria-live="polite"></p>
         <div class="alert alert-dh-exito" role="status">
           <strong>Estimación de ejemplo</strong><br>
           La propuesta final la prepara el equipo de Demin House a partir de tu concepto, la

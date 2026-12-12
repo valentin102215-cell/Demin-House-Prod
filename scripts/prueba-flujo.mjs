@@ -53,7 +53,10 @@ ok(await p.$eval("#paso2", (e) => !e.hidden), "avanza al paso 2");
 ok((await p.$eval("#resNombre", (e) => e.textContent)) === "Valentina Ruiz", "el resumen de contacto se llena");
 
 // --- SOLICITUD, paso 2 ---
-await p.$eval("#fecha", (e) => { e.value = "2026-05-16"; e.dispatchEvent(new Event("input", { bubbles: true })); });
+/* Fecha relativa, no fija: el campo ya no acepta fechas pasadas, así que
+   una fecha escrita a mano caducaría y rompería esta prueba con el tiempo. */
+const dentroDe90Dias = new Date(Date.now() + 90 * 86400000).toISOString().slice(0, 10);
+await p.$eval("#fecha", (e, f) => { e.value = f; e.dispatchEvent(new Event("input", { bubbles: true })); }, dentroDe90Dias);
 // el campo ya viene lleno desde el cotizador: se limpia antes de escribir
 await p.$eval("#invitados", (e) => { e.value = ""; });
 await p.type("#invitados", "120");

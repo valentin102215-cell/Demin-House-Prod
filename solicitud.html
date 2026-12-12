@@ -48,7 +48,7 @@
               <div class="dh-campo">
                 <label class="dh-label" for="telefono">Número telefónico</label>
                 <input type="tel" class="dh-input" id="telefono" name="telefono" placeholder="+52 000 000 0000"
-                       pattern="[0-9+()\s-]{10,20}" required>
+                       pattern="[0-9+\(\)\- ]{10,20}" required>
                 <span class="dh-error">Necesitamos un teléfono de 10 dígitos para darte seguimiento por WhatsApp.</span>
               </div>
             </div>
@@ -143,6 +143,31 @@
             <input type="text" class="dh-input" id="ubicacion" name="ubicacion" placeholder="Ciudad y lugar, si ya lo conoces" required>
             <span class="dh-error">Dinos al menos la ciudad.</span>
           </div>
+
+            <!-- Clima del día del evento. Lo llena la consulta a Open-Meteo
+                 (ver DH.api.clima en js/app.js). Si el servicio falla, se
+                 muestra el aviso y todo lo demás sigue funcionando igual. -->
+            <div class="dh-clima" id="bloqueClima" hidden>
+              <div class="dh-clima__cabeza">
+                <span class="dh-eyebrow" id="climaEtiqueta">Clima del día del evento</span>
+                <span class="spinner-border spinner-border-sm" id="climaGirador" role="status" aria-hidden="true" hidden></span>
+              </div>
+              <div aria-live="polite">
+                <p class="dh-clima__lugar" id="climaLugar"></p>
+                <dl class="dh-clima__datos" id="climaDatos" hidden>
+                  <div><dt id="climaLluviaEtiqueta">Lluvia</dt><dd id="climaLluvia">&mdash;</dd></div>
+                  <div><dt>Temperatura</dt><dd id="climaTemp">&mdash;</dd></div>
+                  <div><dt>Viento</dt><dd id="climaViento">&mdash;</dd></div>
+                </dl>
+                <ul class="dh-clima__consejos" id="climaConsejos" hidden></ul>
+                <p class="dh-clima__fuente" id="climaFuente" hidden></p>
+                <div class="alert alert-warning dh-clima__aviso" role="alert" id="climaError" hidden></div>
+                <button type="button" class="link-dh dh-clima__reintentar" id="climaReintentar" hidden>
+                  Volver a intentar <span class="dh-flecha" aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </div>
+
           <div class="dh-campo">
             <label class="dh-label" for="concepto">Concepto o estilo deseado</label>
             <textarea class="dh-textarea" id="concepto" name="concepto" rows="3" required
