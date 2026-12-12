@@ -371,7 +371,9 @@
           lat: r.latitude,
           lon: r.longitude,
           buscado: busca,
-          otros: encontrados.slice(1, 3).map(function (o) {
+          otros: encontrados.slice(1, 3).filter(function (o) {
+            return (o.population || 0) >= 5000;
+          }).map(function (o) {
             return o.name + (o.admin1 ? ", " + o.admin1 : "");
           })
         });
@@ -621,7 +623,17 @@
       /* El nombre viene del servicio: va con textContent, nunca con HTML. */
       textoLugar.textContent = sitio.nombre + ", " + sitio.estado;
 
-      $("#climaLluvia").textContent = Math.round(c.lluvia) + "%";
+      /* En el pronóstico, la probabilidad de ese día. En la tendencia,
+         los días que llovió: un «100%» ahí se leería como una certeza que
+         nadie puede dar a seis meses vista. */
+      var etiquetaLluvia = $("#climaLluviaEtiqueta");
+      if (c.tipo === "tendencia") {
+        if (etiquetaLluvia) etiquetaLluvia.textContent = "Días con lluvia";
+        $("#climaLluvia").textContent = c.diasConLluvia + " de " + c.diasMedidos;
+      } else {
+        if (etiquetaLluvia) etiquetaLluvia.textContent = "Lluvia";
+        $("#climaLluvia").textContent = Math.round(c.lluvia) + "%";
+      }
       $("#climaTemp").textContent = Math.round(c.minC) + "° – " + Math.round(c.maxC) + "°";
       $("#climaViento").textContent = Math.round(c.viento) + " km/h";
       datos.hidden = false;

@@ -782,7 +782,10 @@ a { color: inherit; text-decoration: none; }
   margin-top: var(--e-xs);
   background: none;
   border: 0;
-  padding: 0;
+  padding-inline: 0;
+  /* 48 y no 44: el mínimo para un dedo es 44 y quedarse justo en el límite
+     deja el área de toque a merced de un píxel de redondeo. */
+  min-height: 48px;
 }
 
 .dh-nota-cambio {
