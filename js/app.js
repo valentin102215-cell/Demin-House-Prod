@@ -298,7 +298,9 @@
     "cdmx": "Ciudad de México", "df": "Ciudad de México", "d.f.": "Ciudad de México",
     "mexico df": "Ciudad de México", "méxico df": "Ciudad de México",
     "edomex": "Toluca", "estado de mexico": "Toluca", "estado de méxico": "Toluca",
-    "gdl": "Guadalajara", "mty": "Monterrey", "qro": "Querétaro",
+    "gdl": "Guadalajara", "mty": "Monterrey",
+    "qro": "Santiago de Querétaro", "querétaro": "Santiago de Querétaro",
+    "queretaro": "Santiago de Querétaro",
     "sma": "San Miguel de Allende", "pv": "Puerto Vallarta"
   };
 
@@ -345,7 +347,7 @@
 
       DH.api.pedir({
         url: "https://geocoding-api.open-meteo.com/v1/search?name=" +
-             encodeURIComponent(busca) + "&count=5&language=es&countryCode=MX",
+             encodeURIComponent(busca) + "&count=20&language=es&countryCode=MX",
         clave: "dh-lugar-" + busca.toLowerCase(),
         vida: VIDA_CACHE.lugar
       }, function (datos) {
@@ -353,6 +355,14 @@
         /* Sin resultados no es un error del servicio: se prueba la
            siguiente forma del texto antes de darse por vencido. */
         if (!encontrados.length) { intentar(i + 1); return; }
+
+        /* El servicio devuelve los homónimos en orden propio, y a veces el
+           primero es un pueblo de ocho habitantes. Gana el más poblado:
+           quien escribe "Coyoacán" se refiere al de la Ciudad de México,
+           no al de Tabasco. */
+        encontrados = encontrados.slice().sort(function (a, b) {
+          return (b.population || 0) - (a.population || 0);
+        });
 
         var r = encontrados[0];
         alListo({
