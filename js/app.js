@@ -532,7 +532,188 @@
   };
 
   /* ======================================================================
-     4. ENTRADAS AL HACER SCROLL
+     4. CLIMA EN PANTALLA — el bloque que se llena con la consulta
+     ----------------------------------------------------------------------
+     Una sola función para las dos pantallas que lo usan (el cotizador y la
+     solicitud): el mismo bloque, los mismos textos y el mismo manejo de
+     errores en las dos. Si el servicio no contesta, el aviso se ve y el
+     resto de la página sigue funcionando igual.
+     ====================================================================== */
+  var MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio",
+               "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+
+  function fechaLegible(isoTexto) {
+    var p = String(isoTexto || "").split("-");
+    if (p.length !== 3) return isoTexto;
+    return Number(p[2]) + " de " + MESES[Number(p[1]) - 1] + " de " + p[0];
+  }
+
+  /**
+   * Conecta un campo de fecha y uno de lugar con el bloque de clima.
+   * @param {Object} ids { fecha, lugar } selectores de los dos campos
+   * @return {Object|null} { consultar, lectura } o null si la página no lo tiene
+   */
+  function activarClima(ids) {
+    var campoFecha = $(ids.fecha), campoLugar = $(ids.lugar), bloque = $("#bloqueClima");
+    if (!campoFecha || !campoLugar || !bloque) return null;
+
+    var girador = $("#climaGirador"), etiqueta = $("#climaEtiqueta");
+    var textoLugar = $("#climaLugar"), datos = $("#climaDatos");
+    var consejos = $("#climaConsejos"), fuente = $("#climaFuente");
+    var aviso = $("#climaError"), reintentar = $("#climaReintentar");
+    var temporizador = null;
+    var ultima = null;
+    /* Cada consulta se queda con un turno. Si la persona cambia la fecha o
+       el lugar mientras la anterior viaja, la que vuelve tarde ya no pinta:
+       sin esto, una respuesta vieja puede llegar después de la nueva y
+       dejar en pantalla un dato que no corresponde a lo que se ve. */
+    var turno = 0;
+
+    /* La fecha de un evento no puede ser de ayer. */
+    campoFecha.setAttribute("min", iso(new Date()));
+
+    function limpiar() {
+      datos.hidden = true;
+      consejos.hidden = true;
+      fuente.hidden = true;
+      aviso.hidden = true;
+      reintentar.hidden = true;
+    }
+
+    function cargando() {
+      bloque.hidden = false;
+      limpiar();
+      girador.hidden = false;
+      etiqueta.textContent = "Clima del día del evento";
+      textoLugar.textContent = "Consultando…";
+    }
+
+    function fallo(mensaje, sePuedeReintentar) {
+      girador.hidden = true;
+      limpiar();
+      bloque.hidden = false;
+      etiqueta.textContent = "Clima del día del evento";
+      textoLugar.textContent = "";
+      aviso.textContent = mensaje;
+      aviso.hidden = false;
+      reintentar.hidden = !sePuedeReintentar;
+      ultima = null;
+      DH.clima = null;
+    }
+
+    function pintar(sitio, c) {
+      girador.hidden = true;
+      limpiar();
+      bloque.hidden = false;
+
+      etiqueta.textContent = c.tipo === "pronostico" ? "Clima previsto" : "Tendencia de esa fecha";
+
+      /* El nombre viene del servicio: va con textContent, nunca con HTML. */
+      textoLugar.textContent = sitio.nombre + ", " + sitio.estado;
+
+      $("#climaLluvia").textContent = Math.round(c.lluvia) + "%";
+      $("#climaTemp").textContent = Math.round(c.minC) + "° – " + Math.round(c.maxC) + "°";
+      $("#climaViento").textContent = Math.round(c.viento) + " km/h";
+      datos.hidden = false;
+
+      consejos.innerHTML = DH.api.consejoClima(c).map(function (t) {
+        return "<li>" + t + "</li>";
+      }).join("");
+      consejos.hidden = false;
+
+      /* Decir de dónde sale el dato y hasta dónde vale. */
+      var pie;
+      if (c.tipo === "pronostico") {
+        pie = "Pronóstico de Open-Meteo para el " + fechaLegible(c.fecha) +
+              (c.dias === 0 ? ", hoy mismo." : ", a " + c.dias + (c.dias === 1 ? " día." : " días."));
+      } else {
+        pie = "Faltan " + c.dias + " días y no existe pronóstico a ese plazo. " +
+              "Esto es lo que registró Open-Meteo en esas mismas fechas de " + c.anio +
+              " (llovió " + c.diasConLluvia + " de " + c.diasMedidos + " días). " +
+              "Es una tendencia, no un pronóstico.";
+      }
+      if (sitio.otros && sitio.otros.length) {
+        pie += " Si te referías a otro lugar, escribe «" + sitio.otros[0] + "».";
+      }
+      fuente.textContent = pie;
+      fuente.hidden = false;
+
+      ultima = { sitio: sitio, clima: c };
+      DH.clima = ultima;
+    }
+
+    function consultar() {
+      var fecha = campoFecha.value;
+      var lugar = (campoLugar.value || "").trim();
+      var mio = ++turno;
+      var vigente = function () { return mio === turno; };
+
+      /* Hacen falta las dos cosas. Sin una, el bloque no estorba. */
+      if (!fecha || lugar.length < 3) {
+        bloque.hidden = true;
+        ultima = null;
+        DH.clima = null;
+        return;
+      }
+
+      cargando();
+      DH.api.lugar(lugar, function (sitio) {
+        if (!vigente()) return;
+        DH.api.clima(sitio.lat, sitio.lon, fecha, function (c) {
+          if (!vigente()) return;
+          pintar(sitio, c);
+        }, function (mensaje, motivo) {
+          if (!vigente()) return;
+          /* Una fecha pasada no se arregla reintentando: se arregla
+             cambiando la fecha. */
+          fallo(mensaje, motivo !== "pasado");
+        });
+      }, function (mensaje, motivo) {
+        if (!vigente()) return;
+        fallo(mensaje, motivo !== "sinLugar");
+      });
+    }
+
+    /* Al escribir se espera a que la persona termine: una consulta por
+       palabra, no una por tecla. */
+    function conEspera() {
+      if (temporizador) window.clearTimeout(temporizador);
+      temporizador = window.setTimeout(consultar, 700);
+    }
+
+    campoFecha.addEventListener("change", consultar);
+    campoLugar.addEventListener("input", conEspera);
+    campoLugar.addEventListener("change", consultar);
+    reintentar.addEventListener("click", consultar);
+
+    /* Si los campos ya venían llenos (al volver atrás, por ejemplo). */
+    if (campoFecha.value && (campoLugar.value || "").trim().length >= 3) consultar();
+
+    return { consultar: consultar, lectura: function () { return ultima; } };
+  }
+
+  /**
+   * La lectura del clima en líneas de texto, para el mensaje de WhatsApp.
+   * Devuelve [] si no hay nada que contar, así que quien la usa solo
+   * concatena sin preguntar.
+   */
+  DH.textoClima = function () {
+    var l = DH.clima;
+    if (!l) return [];
+    var c = l.clima;
+    return [
+      "",
+      (c.tipo === "pronostico" ? "Clima previsto" : "Tendencia del clima") +
+        " en " + l.sitio.nombre + ", " + l.sitio.estado + " el " + fechaLegible(c.fecha) + ":",
+      "Lluvia " + Math.round(c.lluvia) + "% · " +
+        Math.round(c.minC) + "° a " + Math.round(c.maxC) + "° · viento " +
+        Math.round(c.viento) + " km/h",
+      "Recomendación: " + DH.api.consejoClima(c)[0]
+    ];
+  };
+
+  /* ======================================================================
+     5. ENTRADAS AL HACER SCROLL
      ====================================================================== */
   var puedeAnimar = "IntersectionObserver" in window &&
     !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -586,7 +767,7 @@
   }
 
   /* ======================================================================
-     5. PORTAFOLIO — filtros y vista rápida
+     6. PORTAFOLIO — filtros y vista rápida
      ====================================================================== */
   function activarPortafolio() {
     var rejilla = $("#rejillaProyectos");
@@ -627,7 +808,7 @@
   }
 
   /* ======================================================================
-     6. VAJILLA — modal de pieza
+     7. VAJILLA — modal de pieza
      ====================================================================== */
   function activarVajilla() {
     var modal = $("#modalPieza");
@@ -645,7 +826,7 @@
   }
 
   /* ======================================================================
-     7. PROYECTO — contenido según ?id=
+     8. PROYECTO — contenido según ?id=
      ====================================================================== */
   function activarProyecto() {
     var titulo = $("#proyectoTitulo");
@@ -677,7 +858,7 @@
   }
 
   /* ======================================================================
-     8. COTIZADOR — escena, resumen y estimación de ejemplo
+     9. COTIZADOR — escena, resumen y estimación de ejemplo
      ====================================================================== */
   function activarCotizador() {
     var form = $("#formCotizador");
@@ -728,6 +909,18 @@
         };
       }
 
+      /* Cuánto se mueve la flor importada respecto al dólar con el que se
+         fijaron los precios. 1 = los precios del catálogo tal cual, que es
+         lo que vale mientras la consulta no haya vuelto o haya fallado. */
+      var ajusteCambio = 1;
+      var cambioHoy = null;
+
+      /** El precio de la flor, con la parte importada al dólar de hoy. */
+      function conCambio(precio, fl) {
+        var parte = typeof fl.importada === "number" ? fl.importada : 0;
+        return precio * (1 - parte + parte * ajusteCambio);
+      }
+
       function calcular(e) {
         var ev = cat.eventos[e.evento], ar = cat.arreglos[e.arreglo];
         var fl = cat.flores[e.flor], va = cat.vajillas[e.vajilla];
@@ -736,14 +929,14 @@
         /* Restaurante y bar se cotizan como plan recurrente: cuota mensual más
            el arreglo por mesa. No llevan vajilla, porque el local pone la suya. */
         if (ev.recurrente) {
-          var mensual = ev.mensual + ar.precio * fl.mult * e.mesas;
+          var mensual = ev.mensual + conCambio(ar.precio * fl.mult * e.mesas, fl);
           if (e.velas) mensual += cat.extras.velas * e.mesas;
           mensual += cat.extras.follaje * follajes * e.mesas;
           return mensual;
         }
 
         var total = ev.base * ev.mult;
-        total += ar.porMesa ? ar.precio * fl.mult * e.mesas : ar.precio * fl.mult;
+        total += conCambio(ar.porMesa ? ar.precio * fl.mult * e.mesas : ar.precio * fl.mult, fl);
         total += va.porCubierto * e.invitados;
         if (e.velas) total += cat.extras.velas * e.mesas;
         total += cat.extras.follaje * follajes * e.mesas;
@@ -774,6 +967,14 @@
         filas.push(["Velas altas", e.velas ? "Sí" : "No"]);
         if (ev.backdrop) filas.push(["Backdrop floral", "Incluido"]);
         if (e.temporadaAlta && !ev.recurrente) filas.push(["Temporada alta", "Sí (+25%)"]);
+
+        /* Solo se menciona el dólar si de verdad movió algo: si la flor
+           elegida es nacional, no tiene por qué aparecer. */
+        var fl2 = cat.flores[e.flor];
+        if (cambioHoy && e.arreglo !== "ninguno" && fl2.importada > 0) {
+          filas.push(["Flor importada", Math.round(fl2.importada * 100) +
+            "% del costo de la flor, al dólar de hoy ($" + cambioHoy.mxn.toFixed(2) + ")"]);
+        }
 
         $("#tablaResumen").innerHTML = filas.map(function (f) {
           return "<tr><th scope=\"row\">" + f[0] + "</th><td>" + f[1] + "</td></tr>";
@@ -1086,15 +1287,54 @@
       form.addEventListener("change", actualizar);
       actualizar();
 
+      /* --- Tipo de cambio del día -------------------------------------- */
+      var notaCambio = $("#notaCambio");
+
+      function pedirCambio() {
+        DH.api.tipoCambio(function (tc) {
+          cambioHoy = tc;
+          ajusteCambio = tc.mxn / (cat.cambioBase || 19.5);
+          if (notaCambio) {
+            notaCambio.innerHTML = "La flor importada está calculada con el dólar de hoy a " +
+              "<strong>$" + tc.mxn.toFixed(2) + " MXN</strong>; los precios base se fijaron a $" +
+              (cat.cambioBase || 19.5).toFixed(2) + ".";
+            notaCambio.hidden = false;
+          }
+          actualizar();
+        }, function (mensaje) {
+          /* El cotizador tiene que seguir dando un precio: usa el del
+             catálogo y lo dice en pantalla. */
+          ajusteCambio = 1;
+          cambioHoy = null;
+          if (notaCambio) {
+            notaCambio.textContent = mensaje;
+            notaCambio.hidden = false;
+          }
+          actualizar();
+        });
+      }
+      pedirCambio();
+
+      /* --- Clima de la fecha y el lugar, si la persona los da ---------- */
+      activarClima({ fecha: "#fechaEvento", lugar: "#lugarEvento" });
+
       $("#btnSolicitarPropuesta").addEventListener("click", function () {
         guardar("dh-propuesta", DH.propuesta);
       });
 
       $("#btnWhatsapp").addEventListener("click", function () {
-        var texto = "Hola Demin House, diseñé esta mesa en su cotizador y quiero una propuesta.\n\n" +
-          DH.propuesta.detalle + "\n\n" +
-          "Estimación de ejemplo del sitio: " + DH.propuesta.rango + "\n" +
-          "(Entiendo que la propuesta final la prepara su equipo.)";
+        var lineas = [
+          "Hola Demin House, diseñé esta mesa en su cotizador y quiero una propuesta.",
+          "",
+          DH.propuesta.detalle,
+          "",
+          "Estimación de ejemplo del sitio: " + DH.propuesta.rango
+        ];
+        /* Si se consultó el clima, va en el mismo mensaje: así la
+           conversación empieza con el montaje ya conversado. */
+        lineas = lineas.concat(DH.textoClima());
+        lineas.push("", "(Entiendo que la propuesta final la prepara su equipo.)");
+        var texto = lineas.join("\n");
         if (copiarTexto(texto)) {
           var aviso = $("#avisoCopiadoCotizador");
           if (aviso) aviso.hidden = false;
@@ -1104,7 +1344,7 @@
   }
 
   /* ======================================================================
-     9. SOLICITUD — dos pasos, validación y resumen
+     10. SOLICITUD — dos pasos, validación y resumen
      ====================================================================== */
   function activarSolicitud() {
     var form1 = $("#formPaso1");
@@ -1146,6 +1386,10 @@
       if (primerCampo) primerCampo.focus();
     });
 
+    /* El clima se consulta con los campos que el formulario ya pedía:
+       la fecha y la ubicación del evento. */
+    activarClima({ fecha: "#fecha", lugar: "#ubicacion" });
+
     $("#btnEditar").addEventListener("click", function () {
       paso2.hidden = true;
       paso1.hidden = false;
@@ -1178,7 +1422,10 @@
           String(Math.floor(Math.random() * 900) + 100),
         propuesta: propuesta ? propuesta.resumen : null,
         detalle: propuesta ? propuesta.detalle : null,
-        rango: propuesta ? propuesta.rango : null
+        rango: propuesta ? propuesta.rango : null,
+        /* La lectura del clima viaja con la solicitud para que la
+           confirmación pueda repetirla sin volver a consultar. */
+        clima: DH.clima || null
       };
       guardar("dh-solicitud", solicitud);
       DH.enviarSolicitud(solicitud, function () {
@@ -1204,7 +1451,7 @@
   };
 
   /* ======================================================================
-     10. CONFIRMACIÓN — correo, vista enviada y WhatsApp
+     11. CONFIRMACIÓN — correo, vista enviada y WhatsApp
      ====================================================================== */
   function activarConfirmacion() {
     var vistaCorreo = $("#vistaCorreo");
@@ -1247,12 +1494,13 @@
       if (s.presupuesto) lineas.push("Presupuesto estimado: " + s.presupuesto);
       if (s.detalle) lineas.push("", "Mesa que diseñé en el cotizador:", s.detalle);
       if (s.rango) lineas.push("Estimación de ejemplo del sitio: " + s.rango);
+      if (s.clima) { DH.clima = s.clima; lineas = lineas.concat(DH.textoClima()); }
       if (copiarTexto(lineas.join("\n"))) $("#avisoCopiado").hidden = false;
     });
   }
 
   /* ======================================================================
-     11. ARRANQUE
+     12. ARRANQUE
      ====================================================================== */
   document.addEventListener("DOMContentLoaded", function () {
     activarRevelados();
