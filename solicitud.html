@@ -7,7 +7,7 @@
 <meta name="description" content="Comparte tus datos y los detalles de tu evento para que el equipo de Demin House prepare una propuesta a tu medida.">
 <link rel="icon" href="img/logo.svg">
 <link rel="stylesheet" href="css/bootstrap.min.css">
-<link rel="stylesheet" href="css/styles.css?v=5">
+<link rel="stylesheet" href="css/styles.css?v=6">
 </head>
 <body>
 
@@ -36,6 +36,11 @@
         <span class="dh-eyebrow">Información inicial</span>
         <h2>Solicitar una propuesta</h2>
         <p class="mb-5">Todos los campos son obligatorios.</p>
+
+        <!-- Aviso de que el navegador no deja guardar datos entre páginas.
+             Va en el paso 1 a propósito: de nada sirve avisar cuando la
+             persona ya llenó todo. Lo enciende js/app.js. -->
+        <div class="alert alert-warning dh-aviso-dato mb-4" role="alert" id="avisoSinAlmacen" hidden></div>
 
         <form id="formPaso1" novalidate>
           <div class="dh-campo">
@@ -201,6 +206,7 @@
 </main>
 
 <script src="js/vendor/bootstrap.bundle.min.js"></script>
-<script src="js/app.js?v=5"></script>
+<script src="js/api.js?v=6"></script>
+<script src="js/app.js?v=6"></script>
 </body>
 </html>

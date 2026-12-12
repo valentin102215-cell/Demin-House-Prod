@@ -391,3 +391,29 @@ La liga de GitHub Pages y el ZIP (`dist/`). El documento de evidencia no es nues
     Las de la etapa anterior siguen pasando; `prueba-flujo.mjs` tenía una fecha escrita a mano que
     ya caducó y ahora es relativa.
   - Siguiente: nada pendiente del lado técnico.
+- 2026-12-12 (tarde) · Repaso del PDF del Entregable 4 **página por página**, igual que se hizo con
+  el del 3. Se encontraron y taparon cuatro huecos reales:
+  - **Paso 6, caso 7 ("no se puede recuperar la información almacenada")**: no estaba. Si el
+    navegador bloquea `sessionStorage` (modo privado estricto, políticas de empresa), la
+    confirmación mostraba «Demo» y datos inventados **sin avisar**. Ahora `DH.almacenDisponible()`
+    lo detecta, la solicitud avisa **en el paso 1** —antes de que la persona llene nada— y la
+    confirmación distingue los dos motivos posibles: almacenamiento bloqueado, o haber llegado ahí
+    sin enviar una solicitud.
+  - **Paso 6, caso 4 ("respuesta incompleta")**: estaba manejado pero sin probar. Ahora se fuerza:
+    JSON válido sin el bloque `daily`, y tipo de cambio sin `MXN`. De ahí salió que el tipo de
+    cambio daba el mensaje genérico de «no pudimos leer» en vez del suyo; corregido.
+  - **Paso 7**: faltaba el breakpoint **lg (992 px)** y no se verificaban **Modal ni Offcanvas**.
+    `scripts/prueba-bootstrap.mjs` (nuevo, 87 comprobaciones) cubre el paso 7 literalmente en 375,
+    576, 768, 992 y 1200: navbar plegado/desplegado, offcanvas que abre-cabe-cierra, modal que cabe
+    y se desplaza, tarjetas, imágenes, formularios, botones y navegación en cada tamaño.
+  - **Paso 2**: el PDF muestra `js/app.js` **y** `js/api.js`. La capa de datos se saca a
+    **`js/api.js`** (443 líneas), que se carga antes y expone `DH.api`, `DH.guardar`, `DH.leer` y
+    `DH.almacenDisponible`. `js/app.js` queda solo con lo que se ve y lo que responde al usuario.
+  - **Dos defectos de maquetación** que salieron de esas pruebas: un `.row g-5` se salía 2 px por
+    debajo de 400 px (el margen negativo del gutter, 24 px, superaba el padding del contenedor,
+    22.5 px) — el mínimo de `--gutter` sube de 20 a 24 px, y de 400 px para arriba nada cambia; y
+    el `.btn-close` de Bootstrap medía 31 px, por debajo de los 44 cómodos para un dedo.
+  - `img/README.md` dejó de viajar en el ZIP: es la lista de fotos que esperamos del cliente, sirve
+    para trabajar y no para entregar. El ZIP queda en 41 archivos.
+  - Fuera de nuestro alcance, como siempre: pasos 9 (documento de evidencias), 10 (carpeta de Drive)
+    y 11 (presentación), incluido el apartado de uso de IA.
