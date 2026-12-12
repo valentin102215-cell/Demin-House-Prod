@@ -10,6 +10,8 @@ mkdir -p dist
 rm -f "$OUT"
 FILES=$(ls *.html 2>/dev/null; echo css js img)
 # shellcheck disable=SC2086
-zip -r -q "$OUT" $FILES -x '*.DS_Store' 'cotizacion*'
+# img/README.md es la lista de fotos que esperamos del cliente: sirve para
+# trabajar, no para entregar.
+zip -r -q "$OUT" $FILES -x '*.DS_Store' 'cotizacion*' 'img/README.md'
 echo "ZIP listo: $OUT"
 unzip -l "$OUT" | tail -n +1

@@ -267,6 +267,137 @@ console.log("\n7 · FALLA LA BÚSQUEDA DEL LUGAR");
   await p.close();
 }
 
+/* ---------- 8. La respuesta llega, pero incompleta ---------- */
+console.log("\n8 · RESPUESTA INCOMPLETA (JSON válido, sin los datos)");
+{
+  const { p, consola } = await abrir("solicitud.html", (url, pet) => {
+    /* Solo el pronóstico: «geocoding-api.open-meteo.com» contiene esa
+         misma cadena y no es lo que se quiere tumbar aquí. */
+    if (/\/\/api\.open-meteo\.com/.test(url)) {
+      /* JSON perfectamente válido, pero sin el bloque "daily" */
+      pet.respond(conCors({ status: 200, contentType: "application/json",
+        body: JSON.stringify({ latitude: 19.35, longitude: -99.16, generationtime_ms: 0.1 }) }));
+      return true;
+    }
+    return false;
+  });
+  await abrirPaso2(p);
+  const r = await climaEn(p, "fecha", "ubicacion", enDias(6), "Toluca");
+  check("avisa en pantalla", r.visible, r.mensaje);
+  check("no intenta pintar datos que no llegaron", !r.datos);
+  check("el aviso dice que no se pudo leer", /no pudimos leer/i.test(r.mensaje));
+  check("el botón de reintentar se puede pulsar", r.reintentar, r.anchoBoton + "×" + r.altoBoton + " px");
+  check("sin errores sueltos en consola", consola.length === 0, consola.join(" | ").slice(0, 100));
+  await p.close();
+}
+
+/* ---------- 9. El tipo de cambio llega sin el peso ---------- */
+console.log("\n9 · RESPUESTA INCOMPLETA EN EL TIPO DE CAMBIO");
+{
+  const { p, consola } = await abrir("cotizador.html", (url, pet) => {
+    if (CAMBIO.test(url)) {
+      /* Trae rates, pero sin MXN */
+      pet.respond(conCors({ status: 200, contentType: "application/json",
+        body: JSON.stringify({ result: "success", base_code: "USD", rates: { EUR: 0.92, JPY: 150 } }) }));
+      return true;
+    }
+    return false;
+  });
+  await p.waitForFunction(() => {
+    const n = document.getElementById("notaCambio");
+    return n && !n.hidden && n.textContent.trim().length > 10;
+  }, { timeout: 20000, polling: 200 });
+  const r = await p.evaluate(() => ({
+    nota: document.getElementById("notaCambio").textContent.trim(),
+    rango: document.getElementById("rangoEstimado").textContent.trim(),
+    filas: [...document.querySelectorAll("#tablaResumen tr")].map((f) => f.cells[0].textContent)
+  }));
+  check("avisa que no se pudo consultar", /tipo de cambio/i.test(r.nota), r.nota.slice(0, 70));
+  check("el cotizador sigue dando un precio", /\$[\d,]+ MXN – \$[\d,]+ MXN/.test(r.rango), r.rango);
+  check("y no inventa un dólar que no vino", !r.filas.includes("Flor importada"));
+  check("sin errores sueltos en consola", consola.length === 0, consola.join(" | ").slice(0, 100));
+  await p.close();
+}
+
+/* ---------- 10. El navegador no deja guardar nada ---------- */
+console.log("\n10 · ALMACENAMIENTO BLOQUEADO (modo privado estricto)");
+{
+  /* Se bloquea sessionStorage antes de que cargue la página, como haría
+     un navegador en modo privado estricto. */
+  const bloquear = () => {
+    const reventar = () => { throw new DOMException("bloqueado", "SecurityError"); };
+    try {
+      Object.defineProperty(window, "sessionStorage", {
+        configurable: true,
+        get() { return { getItem: reventar, setItem: reventar, removeItem: reventar }; }
+      });
+    } catch (e) {}
+  };
+
+  // a) La solicitud avisa antes de que la persona llene todo
+  const p1 = await nav.newPage();
+  const c1 = [];
+  p1.on("pageerror", (e) => c1.push(String(e.message)));
+  await p1.evaluateOnNewDocument(bloquear);
+  await p1.goto("file://" + path.join(raiz, "solicitud.html"), { waitUntil: "load" });
+  await p1.evaluate(() => new Promise((r) => setTimeout(r, 300)));
+  const av = await p1.evaluate(() => {
+    const a = document.getElementById("avisoSinAlmacen");
+    return { visible: a && !a.hidden && !!a.offsetParent, texto: a ? a.textContent.trim() : "" };
+  });
+  check("la solicitud avisa antes de llenar nada", av.visible, av.texto.slice(0, 68) + "…");
+  check("explica qué se puede hacer", /modo privado|permite el almacenamiento/i.test(av.texto));
+  check("la página no se cae", c1.length === 0, c1.join(" | ").slice(0, 100));
+
+  // El formulario sigue siendo usable pese a todo
+  const usable = await p1.evaluate(() => {
+    document.getElementById("nombre").value = "Ana";
+    document.getElementById("telefono").value = "5512345678";
+    document.getElementById("correo").value = "ana@ejemplo.mx";
+    document.getElementById("servicio").value = "eventos";
+    document.getElementById("formPaso1").dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+    return !document.getElementById("paso2").hidden;
+  });
+  check("y el formulario sigue funcionando igual", usable);
+  await p1.close();
+
+  // b) La confirmación dice por qué no hay datos, en vez de fingir
+  const p2 = await nav.newPage();
+  const c2 = [];
+  p2.on("pageerror", (e) => c2.push(String(e.message)));
+  await p2.evaluateOnNewDocument(bloquear);
+  await p2.goto("file://" + path.join(raiz, "confirmacion.html"), { waitUntil: "load" });
+  await p2.evaluate(() => new Promise((r) => setTimeout(r, 300)));
+  const conf = await p2.evaluate(() => {
+    const a = document.getElementById("avisoSinDatos");
+    return {
+      visible: a && !a.hidden && !!a.offsetParent,
+      texto: a ? a.textContent.trim() : "",
+      nombre: document.getElementById("correoNombre").textContent.trim()
+    };
+  });
+  check("la confirmación avisa en vez de fingir", conf.visible, conf.texto.slice(0, 68) + "…");
+  check("dice que es el almacenamiento, no otra cosa", /almacenamiento/i.test(conf.texto));
+  check("la página se dibuja igual, con el ejemplo", conf.nombre.length > 0, "muestra «" + conf.nombre + "»");
+  check("la página no se cae", c2.length === 0, c2.join(" | ").slice(0, 100));
+  await p2.close();
+}
+
+/* ---------- 11. Llegar a la confirmación sin haber enviado nada ---------- */
+console.log("\n11 · CONFIRMACIÓN ABIERTA DIRECTAMENTE");
+{
+  const { p, consola } = await abrir("confirmacion.html");
+  await p.evaluate(() => new Promise((r) => setTimeout(r, 300)));
+  const r = await p.evaluate(() => {
+    const a = document.getElementById("avisoSinDatos");
+    return { visible: a && !a.hidden && !!a.offsetParent, texto: a ? a.textContent.trim() : "" };
+  });
+  check("avisa que es una vista de ejemplo", r.visible, r.texto.slice(0, 66) + "…");
+  check("y que esos datos no son suyos", /no son tuyos/i.test(r.texto));
+  check("sin errores sueltos en consola", consola.length === 0, consola.join(" | ").slice(0, 100));
+  await p.close();
+}
+
 await nav.close();
 console.log("\n" + bien + " de " + (bien + mal) + " comprobaciones bien" + (mal ? " · " + mal + " FALLAN" : ""));
 process.exit(mal ? 1 : 0);
