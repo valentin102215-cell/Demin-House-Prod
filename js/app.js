@@ -12,6 +12,24 @@
   /* Enlace de WhatsApp del negocio. Se cambia aquí y en ningún otro lado. */
   DH.whatsapp = "https://wa.link/wv5t1o";
 
+  /* El número al que lleva ese enlace corto. Hace falta aparte porque
+     wa.link no admite mensaje precargado y wa.me sí: con el número se
+     puede abrir el chat con el texto ya escrito, que es lo que convierte
+     el botón en algo útil. Si el negocio cambia de número, wa.link se
+     actualiza solo pero esta línea no: hay que tocarla aquí.
+     Sale de seguir la redirección de wa.link/wv5t1o. */
+  DH.whatsappNumero = "52115951225116";
+
+  /**
+   * Abre el chat del negocio con el mensaje ya escrito.
+   * Si por lo que sea no hay número, se cae al enlace corto de siempre,
+   * que al menos abre la conversación.
+   */
+  DH.enlaceWhatsapp = function (texto) {
+    if (!DH.whatsappNumero) return DH.whatsapp;
+    return "https://wa.me/" + DH.whatsappNumero + "?text=" + encodeURIComponent(texto || "");
+  };
+
   /* ======================================================================
      1. DATOS DE EJEMPLO
      Mañana esto llega de una API. La función obtenerCatalogo() ya tiene la
@@ -1344,7 +1362,9 @@
         guardar("dh-propuesta", DH.propuesta);
       });
 
-      $("#btnWhatsapp").addEventListener("click", function () {
+      /* El mensaje de WhatsApp del cotizador, armado a partir de lo que
+         hay elegido en ese momento. */
+      function mensajeWhatsapp() {
         var lineas = [
           "Hola Demin House, diseñé esta mesa en su cotizador y quiero una propuesta.",
           "",
@@ -1356,8 +1376,26 @@
            conversación empieza con el montaje ya conversado. */
         lineas = lineas.concat(DH.textoClima());
         lineas.push("", "(Entiendo que la propuesta final la prepara su equipo.)");
-        var texto = lineas.join("\n");
-        if (copiarTexto(texto)) {
+        return lineas.join("\n");
+      }
+
+      var botonWhatsapp = $("#btnWhatsapp");
+
+      /* El enlace se rehace cada vez que cambia la mesa, para que lleve
+         siempre lo que se ve en pantalla —y para que funcione también si
+         alguien copia la dirección con el botón derecho. */
+      function refrescarWhatsapp() {
+        botonWhatsapp.href = DH.enlaceWhatsapp(mensajeWhatsapp());
+      }
+      refrescarWhatsapp();
+      form.addEventListener("input", refrescarWhatsapp);
+      form.addEventListener("change", refrescarWhatsapp);
+
+      botonWhatsapp.addEventListener("click", function () {
+        refrescarWhatsapp();
+        /* El mensaje ya va en el enlace. La copia es la red por si el
+           teléfono abre WhatsApp sin cargarlo. */
+        if (copiarTexto(mensajeWhatsapp())) {
           var aviso = $("#avisoCopiadoCotizador");
           if (aviso) aviso.hidden = false;
         }
@@ -1499,7 +1537,9 @@
       window.scrollTo(0, 0);
     });
 
-    $("#btnWhatsappConfirmacion").addEventListener("click", function () {
+    /* El mensaje de la confirmación: lleva los datos del formulario, la
+       mesa del cotizador si la hubo, y la lectura del clima. */
+    function mensajeConfirmacion() {
       var lineas = [
         "Hola Demin House, acabo de enviar una solicitud desde el sitio.",
         "",
@@ -1517,7 +1557,17 @@
       if (s.detalle) lineas.push("", "Mesa que diseñé en el cotizador:", s.detalle);
       if (s.rango) lineas.push("Estimación de ejemplo del sitio: " + s.rango);
       if (s.clima) { DH.clima = s.clima; lineas = lineas.concat(DH.textoClima()); }
-      if (copiarTexto(lineas.join("\n"))) $("#avisoCopiado").hidden = false;
+      return lineas.join("\n");
+    }
+
+    var botonWhatsapp = $("#btnWhatsappConfirmacion");
+    /* El enlace ya lleva el mensaje escrito: al abrir WhatsApp aparece en
+       la caja de texto y solo hay que darle a enviar. */
+    botonWhatsapp.href = DH.enlaceWhatsapp(mensajeConfirmacion());
+
+    botonWhatsapp.addEventListener("click", function () {
+      /* La copia es la red por si el teléfono abre WhatsApp sin cargarlo. */
+      if (copiarTexto(mensajeConfirmacion())) $("#avisoCopiado").hidden = false;
     });
   }
 

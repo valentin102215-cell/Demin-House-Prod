@@ -153,6 +153,23 @@ console.log("\nCOTIZADOR — cotizador.html");
   check("el mensaje lleva el clima y la recomendación",
     /(Clima previsto|Tendencia del clima) en Monterrey/.test(wa) && /Recomendación:/.test(wa));
 
+  // 10. El enlace abre WhatsApp con el mensaje ya escrito, no solo copiado
+  const enlace = await p.evaluate(() => document.getElementById("btnWhatsapp").href);
+  check("el enlace apunta a wa.me con el número del negocio",
+    /^https:\/\/wa\.me\/\d{10,15}\?text=/.test(enlace), enlace.slice(0, 46) + "…");
+  const textoEnlace = decodeURIComponent((enlace.split("?text=")[1] || ""));
+  check("el enlace lleva dentro la cotización", /Evento:/.test(textoEnlace) && /Estimación/.test(textoEnlace));
+  check("y también el clima", /(Clima previsto|Tendencia del clima)/.test(textoEnlace));
+  check("la dirección no se pasa de largo", enlace.length < 1800, enlace.length + " caracteres");
+
+  // El enlace se rehace al cambiar la mesa
+  const antes = await p.evaluate(() => document.getElementById("btnWhatsapp").href);
+  await p.select("#vajilla", "lino");
+  await p.evaluate(() => new Promise((r) => setTimeout(r, 200)));
+  const despues = await p.evaluate(() => document.getElementById("btnWhatsapp").href);
+  check("el enlace se rehace al cambiar la mesa", antes !== despues &&
+    /Lino Crudo/.test(decodeURIComponent(despues.split("?text=")[1] || "")));
+
   check("cero errores de consola en el cotizador", errores.length === 0, errores.join(" | ").slice(0, 120));
   await p.close();
 }
